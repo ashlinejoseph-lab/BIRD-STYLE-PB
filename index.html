@@ -1,0 +1,1759 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bird Style Personality Assessment</title>
+    <style>
+        :root {
+            --primary: #005BAC;
+            --secondary: #0F7AE5;
+            --bg: #FFFFFF;
+            --surface: #F8FAFC;
+            --light-accent: #EAF4FF;
+            --text: #1E293B;
+            --text-muted: #64748B;
+            --border: #CBD5E1;
+            --success: #10B981;
+            --eagle: #DC2626;
+            --peacock: #D97706;
+            --dove: #2563EB;
+            --owl: #7C3AED;
+            --shadow: 0 10px 25px -5px rgba(0, 85, 172, 0.1), 0 8px 10px -6px rgba(0, 85, 172, 0.1);
+            --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        [data-theme="dark"] {
+            --bg: #0F172A;
+            --surface: #1E293B;
+            --light-accent: #1E3A8A;
+            --text: #F8FAFC;
+            --text-muted: #94A3B8;
+            --border: #334155;
+            --shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.3);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg);
+            color: var(--text);
+            transition: var(--transition);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        header {
+            background: var(--surface);
+            border-bottom: 1px solid var(--border);
+            padding: 1rem 2rem;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.02);
+        }
+
+        .logo-area {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            font-weight: 700;
+            font-size: 1.25rem;
+            color: var(--primary);
+        }
+
+        .controls {
+            display: flex;
+            gap: 1rem;
+            align-items: center;
+        }
+
+        select, input, textarea {
+            padding: 0.75rem 1rem;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            background: var(--surface);
+            color: var(--text);
+            font-size: 1rem;
+            outline: none;
+            transition: var(--transition);
+        }
+
+        select:focus, input:focus {
+            border-color: var(--secondary);
+            box-shadow: 0 0 0 3px var(--light-accent);
+        }
+
+        .btn {
+            padding: 0.75rem 1.5rem;
+            border: none;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            text-decoration: none;
+        }
+
+        .btn-primary {
+            background: var(--primary);
+            color: #FFFFFF;
+        }
+
+        .btn-primary:hover {
+            background: var(--secondary);
+            transform: translateY(-2px);
+        }
+
+        .btn-secondary {
+            background: var(--light-accent);
+            color: var(--primary);
+        }
+
+        .btn-secondary:hover {
+            background: var(--border);
+            transform: translateY(-2px);
+        }
+
+        .btn-outline {
+            background: transparent;
+            border: 1px solid var(--border);
+            color: var(--text);
+        }
+
+        .btn-outline:hover {
+            background: var(--surface);
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        .page {
+            display: none;
+            animation: fadeIn 0.5s ease;
+        }
+
+        .page.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Hero Landing */
+        .hero {
+            text-align: center;
+            padding: 4rem 2rem;
+            background: linear-gradient(135deg, var(--light-accent) 0%, var(--bg) 100%);
+            border-radius: 24px;
+            margin-bottom: 3rem;
+            box-shadow: var(--shadow);
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            color: var(--primary);
+            margin-bottom: 1rem;
+            font-weight: 800;
+        }
+
+        .hero p {
+            font-size: 1.25rem;
+            color: var(--text-muted);
+            max-width: 800px;
+            margin: 0 auto 2rem auto;
+        }
+
+        .bird-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 3rem;
+        }
+
+        .bird-card {
+            background: var(--surface);
+            padding: 2rem;
+            border-radius: 16px;
+            text-align: center;
+            border: 1px solid var(--border);
+            transition: var(--transition);
+        }
+
+        .bird-card:hover {
+            transform: translateY(-8px);
+            box-shadow: var(--shadow);
+            border-color: var(--secondary);
+        }
+
+        .bird-icon {
+            font-size: 3.5rem;
+            margin-bottom: 1rem;
+            display: block;
+        }
+
+        .bird-card h3 {
+            margin-bottom: 0.5rem;
+            color: var(--text);
+        }
+
+        .benefits {
+            margin-top: 4rem;
+            text-align: left;
+        }
+
+        .benefits h2 {
+            text-align: center;
+            margin-bottom: 2rem;
+            color: var(--primary);
+        }
+
+        .benefit-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+        }
+
+        .benefit-item {
+            display: flex;
+            gap: 1rem;
+            background: var(--surface);
+            padding: 1.5rem;
+            border-radius: 12px;
+            border-left: 5px solid var(--primary);
+        }
+
+        /* Form Area */
+        .form-box {
+            max-width: 600px;
+            margin: 0 auto;
+            background: var(--surface);
+            padding: 3rem;
+            border-radius: 20px;
+            border: 1px solid var(--border);
+            box-shadow: var(--shadow);
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+        }
+
+        .form-group input {
+            width: 100%;
+        }
+
+        /* Quiz UI */
+        .quiz-container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: var(--surface);
+            padding: 3rem;
+            border-radius: 20px;
+            border: 1px solid var(--border);
+            box-shadow: var(--shadow);
+        }
+
+        .progress-container {
+            background: var(--border);
+            height: 10px;
+            border-radius: 5px;
+            margin-bottom: 2rem;
+            overflow: hidden;
+        }
+
+        .progress-bar {
+            background: linear-gradient(90deg, var(--primary), var(--secondary));
+            height: 100%;
+            width: 0%;
+            transition: width 0.3s ease;
+        }
+
+        .meta-info {
+            display: flex;
+            justify-content: space-between;
+            color: var(--text-muted);
+            margin-bottom: 1.5rem;
+            font-weight: 600;
+        }
+
+        .question-text {
+            font-size: 1.4rem;
+            font-weight: 700;
+            margin-bottom: 2rem;
+            color: var(--text);
+        }
+
+        .options-list {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+            margin-bottom: 2.5rem;
+        }
+
+        .option-item {
+            background: var(--bg);
+            border: 2px solid var(--border);
+            padding: 1.25rem 1.5rem;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            font-weight: 500;
+        }
+
+        .option-item:hover {
+            border-color: var(--secondary);
+            background: var(--light-accent);
+        }
+
+        .option-item.selected {
+            border-color: var(--primary);
+            background: var(--light-accent);
+            box-shadow: 0 0 0 2px var(--primary);
+        }
+
+        .radio-dot {
+            width: 20px;
+            height: 20px;
+            border: 2px solid var(--border);
+            border-radius: 50%;
+            display: inline-block;
+            position: relative;
+            flex-shrink: 0;
+        }
+
+        .option-item.selected .radio-dot {
+            border-color: var(--primary);
+        }
+
+        .option-item.selected .radio-dot::after {
+            content: '';
+            width: 10px;
+            height: 10px;
+            background: var(--primary);
+            border-radius: 50%;
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+        }
+
+        .nav-actions {
+            display: flex;
+            justify-content: space-between;
+        }
+
+        /* Results Screen */
+        .results-header {
+            text-align: center;
+            margin-bottom: 3rem;
+            padding: 3rem;
+            background: linear-gradient(135deg, var(--light-accent) 0%, var(--bg) 100%);
+            border-radius: 24px;
+            box-shadow: var(--shadow);
+        }
+
+        .badge-container {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            margin-top: 1.5rem;
+            flex-wrap: wrap;
+        }
+
+        .badge {
+            background: var(--surface);
+            padding: 0.75rem 1.5rem;
+            border-radius: 50px;
+            font-weight: 700;
+            border: 2px solid var(--border);
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .badge.dominant {
+            border-color: var(--primary);
+            background: var(--light-accent);
+            transform: scale(1.1);
+        }
+
+        .analytics-section {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+
+        @media (max-width: 850px) {
+            .analytics-section {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .chart-box {
+            background: var(--surface);
+            padding: 2rem;
+            border-radius: 20px;
+            border: 1px solid var(--border);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .chart-box h3 {
+            margin-bottom: 1.5rem;
+            align-self: flex-start;
+            color: var(--primary);
+        }
+
+        .bar-container {
+            width: 100%;
+            margin-bottom: 1rem;
+        }
+
+        .bar-label {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 0.25rem;
+            font-weight: 600;
+        }
+
+        .bar-track {
+            background: var(--border);
+            height: 16px;
+            border-radius: 8px;
+            overflow: hidden;
+        }
+
+        .bar-fill {
+            height: 100%;
+            width: 0%;
+            transition: width 1s ease-out;
+        }
+
+        .profile-details {
+            margin-bottom: 3rem;
+        }
+
+        .section-title {
+            color: var(--primary);
+            border-bottom: 3px solid var(--light-accent);
+            padding-bottom: 0.5rem;
+            margin: 2.5rem 0 1.5rem 0;
+            font-size: 1.75rem;
+        }
+
+        .card-block {
+            background: var(--surface);
+            padding: 2rem;
+            border-radius: 16px;
+            border: 1px solid var(--border);
+            margin-bottom: 1.5rem;
+        }
+
+        .grid-2 {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.5rem;
+        }
+
+        @media (max-width: 768px) {
+            .grid-2 {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .bullet-list {
+            list-style: none;
+        }
+
+        .bullet-list li {
+            position: relative;
+            padding-left: 1.5rem;
+            margin-bottom: 0.75rem;
+        }
+
+        .bullet-list li::before {
+            content: "•";
+            color: var(--secondary);
+            font-weight: bold;
+            font-size: 1.5rem;
+            position: absolute;
+            left: 0;
+            top: -0.2rem;
+        }
+
+        .compatibility-card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 2rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .comp-header {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 1rem;
+            border-bottom: 1px solid var(--border);
+            padding-bottom: 0.5rem;
+        }
+
+        /* Success screen animation */
+        .success-screen {
+            text-align: center;
+            padding: 5rem 2rem;
+        }
+
+        .success-icon {
+            font-size: 5rem;
+            color: var(--success);
+            animation: pop 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            display: block;
+            margin-bottom: 2rem;
+        }
+
+        @keyframes pop {
+            0% { transform: scale(0); }
+            100% { transform: scale(1); }
+        }
+
+        footer {
+            background: var(--surface);
+            border-top: 1px solid var(--border);
+            padding: 2rem;
+            text-align: center;
+            margin-top: 5rem;
+            color: var(--text-muted);
+            font-weight: 500;
+        }
+
+        .action-bar {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            margin: 3rem 0;
+            flex-wrap: wrap;
+        }
+
+        /* Print Media Styles */
+        @media print {
+            body {
+                background: white;
+                color: black;
+            }
+            header, footer, .action-bar, .nav-actions, .controls, .btn, .progress-container, .hero {
+                display: none !important;
+            }
+            .page {
+                display: block !important;
+            }
+            .container {
+                max-width: 100%;
+                padding: 0;
+            }
+            .chart-box, .card-block, .compatibility-card, .results-header {
+                border: 1px solid #000 !important;
+                background: white !important;
+                page-break-inside: avoid;
+                box-shadow: none !important;
+            }
+            canvas {
+                max-width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="logo-area">
+            <span>🦅🦚🕊️🦉</span>
+            <span id="nav-title">Bird Style Personality Assessment</span>
+        </div>
+        <div class="controls">
+            <select id="lang-select" onchange="changeLanguage(this.value)">
+                <option value="en">English</option>
+                <option value="ml">മലയാളം</option>
+            </select>
+            <button class="btn btn-outline" id="theme-toggle" onclick="toggleTheme()">🌓</button>
+        </div>
+    </header>
+
+    <div class="container">
+        <!-- Landing Page -->
+        <div id="page-landing" class="page active">
+            <div class="hero">
+                <h1 id="hero-title">Bird Style Personality Assessment</h1>
+                <p id="hero-subtitle">Discover your natural communication, leadership, and workplace behavioral style through this advanced psychometric evaluation framework.</p>
+                <div class="bird-grid">
+                    <div class="bird-card" style="border-top: 5px solid var(--eagle)">
+                        <span class="bird-icon">🦅</span>
+                        <h3 id="lbl-eagle">Eagle / കഴുകൻ</h3>
+                        <p id="lbl-eagle-desc">Direct, Results-oriented, Decisive</p>
+                    </div>
+                    <div class="bird-card" style="border-top: 5px solid var(--peacock)">
+                        <span class="bird-icon">🦚</span>
+                        <h3 id="lbl-peacock">Peacock / മയിൽ</h3>
+                        <p id="lbl-peacock-desc">Enthusiastic, Persuasive, Outgoing</p>
+                    </div>
+                    <div class="bird-card" style="border-top: 5px solid var(--dove)">
+                        <span class="bird-icon">🕊️</span>
+                        <h3 id="lbl-dove">Dove / പ്രാവ്</h3>
+                        <p id="lbl-dove-desc">Patient, Empathetic, Supportive</p>
+                    </div>
+                    <div class="bird-card" style="border-top: 5px solid var(--owl)">
+                        <span class="bird-icon">🦉</span>
+                        <h3 id="lbl-owl">Owl / മൂങ്ങ</h3>
+                        <p id="lbl-owl-desc">Analytical, Logical, Precise</p>
+                    </div>
+                </div>
+                <button class="btn btn-primary btn-lg" id="btn-start-init" onclick="navigateTo('page-registration')">Start Assessment / ആരംഭിക്കുക</button>
+            </div>
+
+            <div class="benefits">
+                <h2 id="benefits-title">Corporate Applications & Benefits</h2>
+                <div class="benefit-grid">
+                    <div class="benefit-item">
+                        <div>
+                            <strong id="b1-t">Leadership Development</strong>
+                            <p id="b1-d">Identify leadership tendencies and learn how to adapt management styles to unlock maximum team productivity.</p>
+                        </div>
+                    </div>
+                    <div class="benefit-item">
+                        <div>
+                            <strong id="b2-t">Team Building & Cohesion</strong>
+                            <p id="b2-d">Minimize interpersonal friction by helping team members comprehend each other's intrinsic work dynamics.</p>
+                        </div>
+                    </div>
+                    <div class="benefit-item">
+                        <div>
+                            <strong id="b3-t">Sales & Advisory Excellence</strong>
+                            <p id="b3-d">Train insurance advisors and client-facing professional teams to mirror and match client behavior frameworks effectively.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Registration Page -->
+        <div id="page-registration" class="page">
+            <div class="form-box">
+                <h2 id="reg-title" style="margin-bottom: 1.5rem; color: var(--primary);">Participant Profiles</h2>
+                <form id="reg-form" onsubmit="handleRegistration(event)">
+                    <div class="form-group">
+                        <label id="lbl-name">Full Name *</label>
+                        <input type="text" id="input-name" required placeholder="John Doe">
+                    </div>
+                    <div class="form-group">
+                        <label id="lbl-empid">Employee ID / Advisor Code *</label>
+                        <input type="text" id="input-empid" required placeholder="EMP12345">
+                    </div>
+                    <div class="form-group">
+                        <label id="lbl-dept">Department / Vertical *</label>
+                        <input type="text" id="input-dept" required placeholder="Sales / Human Resources">
+                    </div>
+                    <div class="form-group">
+                        <label id="lbl-loc">Work Location *</label>
+                        <input type="text" id="input-loc" required placeholder="Mumbai / Bangalore">
+                    </div>
+                    <div class="form-group">
+                        <label id="lbl-date">Assessment Date *</label>
+                        <input type="date" id="input-date" required>
+                    </div>
+                    <div style="display:flex; gap:1rem; margin-top:2rem;">
+                        <button type="button" class="btn btn-outline" onclick="navigateTo('page-landing')">Back</button>
+                        <button type="submit" class="btn btn-primary" style="flex:1;" id="btn-reg-submit">Proceed to Assessment</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <!-- Quiz Screen -->
+        <div id="page-quiz" class="page">
+            <div class="quiz-container">
+                <div class="progress-container">
+                    <div class="progress-bar" id="quiz-progress"></div>
+                </div>
+                <div class="meta-info">
+                    <span id="quiz-qnum">Question 1 of 24</span>
+                    <span id="quiz-percent">0% Completed</span>
+                </div>
+                <div class="question-text" id="question-text">
+                    Loading question text...
+                </div>
+                <div class="options-list" id="options-container">
+                    <!-- Options load here -->
+                </div>
+                <div class="nav-actions">
+                    <button class="btn btn-outline" id="btn-prev" onclick="previousQuestion()">Previous</button>
+                    <button class="btn btn-primary" id="btn-next" onclick="nextQuestion()">Next</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Success Transition Screen -->
+        <div id="page-success" class="page">
+            <div class="success-screen">
+                <span class="success-icon">🏆</span>
+                <h1 id="success-title">Assessment Completed!</h1>
+                <p id="success-desc" style="color:var(--text-muted); margin-bottom: 2rem;">Your responses have been recorded and computed against our high-fidelity scoring engines.</p>
+                <button class="btn btn-primary" id="btn-view-results" onclick="generateReportData()">Generate Comprehensive Report</button>
+            </div>
+        </div>
+
+        <!-- Comprehensive Results Report Dashboard -->
+        <div id="page-results" class="page">
+            <div class="results-header">
+                <h1 id="res-main-title">Professional Behavioral Profile Report</h1>
+                <p id="res-sub-title">Calculated based on core organizational communication and operational metrics.</p>
+                
+                <div style="margin: 2rem 0; font-size: 1.1rem; color: var(--text-muted);" id="participant-summary-text">
+                    <!-- Loaded dynamically via js -->
+                </div>
+
+                <div class="badge-container">
+                    <div class="badge dominant" id="badge-dom">Dominant: Eagle</div>
+                    <div class="badge" id="badge-sec" style="border-color: var(--secondary)">Secondary: Owl</div>
+                </div>
+            </div>
+
+            <div class="analytics-section">
+                <div class="chart-box">
+                    <h3 id="chart-title-1">Vector Alignment Strengths</h3>
+                    <div id="bar-chart-container" style="width: 100%;"></div>
+                </div>
+                <div class="chart-box">
+                    <h3 id="chart-title-2">Behavioral Radar Footprint</h3>
+                    <canvas id="radarChart" width="300" height="300"></canvas>
+                </div>
+            </div>
+
+            <div class="profile-details">
+                <h2 class="section-title" id="sec-title-overview">1. Core Behavioral Architecture</h2>
+                <div class="card-block">
+                    <h3 id="profile-name-header" style="color:var(--primary); margin-bottom:0.75rem;">Profile Configuration</h3>
+                    <p id="profile-long-desc"></p>
+                </div>
+
+                <div class="grid-2">
+                    <div class="card-block">
+                        <h3 id="title-lead-style" style="color:var(--primary); margin-bottom: 0.5rem;">Leadership Footprint</h3>
+                        <p id="desc-lead-style"></p>
+                    </div>
+                    <div class="card-block">
+                        <h3 id="title-comm-style" style="color:var(--primary); margin-bottom: 0.5rem;">Communication Paradigm</h3>
+                        <p id="desc-comm-style"></p>
+                    </div>
+                </div>
+
+                <div class="grid-2">
+                    <div class="card-block">
+                        <h3 id="title-motivators" style="color:var(--success); margin-bottom: 0.5rem;">Key Workplace Motivators</h3>
+                        <ul class="bullet-list" id="list-motivators"></ul>
+                    </div>
+                    <div class="card-block">
+                        <h3 id="title-stressors" style="color:var(--eagle); margin-bottom: 0.5rem;">Core Stress Triggers</h3>
+                        <ul class="bullet-list" id="list-stressors"></ul>
+                    </div>
+                </div>
+
+                <div class="card-block">
+                    <h3 id="title-contribution" style="color:var(--primary); margin-bottom:0.5rem;">Value Contribution to Teams</h3>
+                    <p id="desc-contribution"></p>
+                </div>
+
+                <h2 class="section-title" id="sec-title-growth">2. Personal Optimization & Growth Strategies</h2>
+                <div class="grid-2">
+                    <div class="card-block">
+                        <h3 id="title-growth-opps" style="color:var(--text); margin-bottom:0.5rem;">Development Areas</h3>
+                        <ul class="bullet-list" id="list-growth-opps"></ul>
+                    </div>
+                    <div class="card-block">
+                        <h3 id="title-actions" style="color:var(--primary); margin-bottom:0.5rem;">Prescribed Strategic Actions</h3>
+                        <ul class="bullet-list" id="list-actions"></ul>
+                    </div>
+                </div>
+
+                <h2 class="section-title" id="sec-title-cross">3. Cross-Functional Collaboration Architecture</h2>
+                <div id="compatibility-matrix-container"></div>
+            </div>
+
+            <div class="action-bar">
+                <button class="btn btn-primary" onclick="window.print()" id="btn-print">Print Enterprise Report</button>
+                <button class="btn btn-secondary" onclick="downloadTxtReport()" id="btn-dl-txt">Download Plain Text (.txt)</button>
+                <button class="btn btn-secondary" onclick="downloadHtmlReport()" id="btn-dl-html">Download Standalone HTML</button>
+                <button class="btn btn-outline" onclick="resetAssessment()" id="btn-reset-all">Reset & Retake Assessment</button>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <p>© 2026 Policybazaar Framework Design. Internal Corporate Training Evaluation Tool.</p>
+        <p style="font-size: 0.8rem; margin-top: 0.5rem; opacity: 0.7;" id="footer-stamp">System Secure Registry Token Verified.</p>
+    </footer>
+
+    <script>
+        // Global App State
+        let currentLang = 'en';
+        let currentTheme = 'light';
+        let currentQuestionIdx = 0;
+        let participantData = {};
+        let userAnswers = new Array(24).fill(null);
+
+        // Scores
+        let scores = { eagle: 0, peacock: 0, dove: 0, owl: 0 };
+        let dominantBird = '';
+        let secondaryBird = '';
+
+        // Content Matrix for Internationalization
+        const translations = {
+            en: {
+                navTitle: "Bird Style Personality Assessment",
+                heroTitle: "Bird Style Personality Assessment",
+                heroSubtitle: "Discover your natural communication, leadership, and workplace behavioral style through this advanced psychometric evaluation framework.",
+                btnStart: "Start Assessment",
+                benefitsTitle: "Corporate Applications & Benefits",
+                b1t: "Leadership Development",
+                b1d: "Identify leadership tendencies and learn how to adapt management styles to unlock maximum team productivity.",
+                b2t: "Team Building & Cohesion",
+                b2d: "Minimize interpersonal friction by helping team members comprehend each other's intrinsic work dynamics.",
+                b3t: "Sales & Advisory Excellence",
+                b3d: "Train insurance advisors and client-facing professional teams to mirror and match client behavior frameworks effectively.",
+                regTitle: "Participant Profile Context",
+                lblName: "Full Name *",
+                lblEmpid: "Employee ID / Advisor Code *",
+                lblDept: "Department / Vertical *",
+                lblLoc: "Work Location *",
+                lblDate: "Assessment Date *",
+                btnRegSubmit: "Proceed to Assessment",
+                qNum: "Question {x} of 24",
+                qPercent: "{x}% Completed",
+                btnPrev: "Previous",
+                btnNext: "Next",
+                btnSubmit: "Submit Assessment Answers",
+                successTitle: "Evaluation Synthesized Successfully!",
+                successDesc: "Your responses have been recorded and computed against our high-fidelity scoring engines.",
+                btnViewRes: "Generate Comprehensive Report",
+                resMainTitle: "Professional Behavioral Profile Report",
+                resSubTitle: "Calculated based on core organizational communication and operational metrics.",
+                secOverview: "1. Core Behavioral Architecture",
+                secGrowth: "2. Personal Optimization & Growth Strategies",
+                secCross: "3. Cross-Functional Collaboration Architecture",
+                lblEagle: "Eagle",
+                lblPeacock: "Peacock",
+                lblDove: "Dove",
+                lblOwl: "Owl",
+                lblDominant: "Dominant Profile",
+                lblSecondary: "Secondary Profile",
+                btnPrint: "Print Enterprise Report",
+                btnDlTxt: "Download Plain Text (.txt)",
+                btnDlHtml: "Download Standalone HTML",
+                btnResetAll: "Reset & Retake Assessment"
+            },
+            ml: {
+                navTitle: "പക്ഷി ശൈലി വ്യക്തിത്വ വിലയിരുത്തൽ",
+                heroTitle: "പക്ഷി ശൈലി വ്യക്തിത്വ വിലയിരുത്തൽ",
+                heroSubtitle: "നിങ്ങളുടെ സ്വാഭാവിക ആശയവിനിമയ ശൈലിയും ജോലി രീതികളും ഈ അത്യാധുനിക മൂല്യനിർണ്ണയ സംവിധാനത്തിലൂടെ കണ്ടെത്തുക.",
+                btnStart: "അസസ്മെന്റ് ആരംഭിക്കുക",
+                benefitsTitle: "കോർപ്പറേറ്റ് ആപ്ലിക്കേഷനുകളും ഗുണങ്ങളും",
+                b1t: "നേതൃത്വ വികസനം",
+                b1d: "നേതൃത്വപരമായ പ്രവണതകൾ തിരിച്ചറിയുകയും പരമാവധി ഉൽപ്പാദനക്ഷമത കൈവരിക്കുന്നതിനായി മാനേജ്മെന്റ് ശൈലികൾ ക്രമീകരിക്കുകയും ചെയ്യുക.",
+                b2t: "ടീം ബിൽഡിംഗും ഐക്യവും",
+                b2d: "സഹപ്രവർത്തകരുടെ ജോലി രീതികൾ മനസ്സിലാക്കുന്നതിലൂടെ വ്യക്തികൾ തമ്മിലുള്ള അഭിപ്രായവ്യത്യാസങ്ങൾ കുറയ്ക്കുക.",
+                b3t: "സെയിൽസ് & അഡ്വൈസറി എക്സലൻസ്",
+                b3d: "ഉപഭോക്താക്കളുടെ സ്വഭാവരീതികൾക്കനുസൃതമായി ഇൻഷുറൻസ് ഉപദേശകരെയും സെയിൽസ് ടീമുകളെയും പ്രാപ്തരാക്കുക.",
+                regTitle: "പങ്കെടുക്കുന്നയാളുടെ വിവരങ്ങൾ",
+                lblName: "പൂർണ്ണമായ പേര് *",
+                lblEmpid: "എംപ്ലോയീ ഐഡി / അഡ്വൈസർ കോഡ് *",
+                lblDept: "ഡിപ്പാർട്ട്മെന്റ് *",
+                lblLoc: "ജോലി ചെയ്യുന്ന സ്ഥലം *",
+                lblDate: "തീയതി *",
+                btnRegSubmit: "ചോദ്യങ്ങളിലേക്ക് കടക്കുക",
+                qNum: "ചോദ്യം 24 ൽ {x}",
+                qPercent: "{x}% പൂർത്തിയായി",
+                btnPrev: "പുറകോട്ട്",
+                btnNext: "മുന്നോട്ട്",
+                btnSubmit: "അസസ്മെന്റ് സമർപ്പിക്കുക",
+                successTitle: "വിലയിരുത്തൽ വിജയകരമായി പൂർത്തിയായി!",
+                successDesc: "നിങ്ങളുടെ ഉത്തരങ്ങൾ രേഖപ്പെടുത്തുകയും കൃത്യമായി കണക്കാക്കുകയും ചെയ്തിരിക്കുന്നു.",
+                btnViewRes: "വിശദമായ റിപ്പോർട്ട് കാണുക",
+                resMainTitle: "പ്രൊഫഷണൽ ബിഹേവിയറൽ പ്രൊഫൈൽ റിപ്പോർട്ട്",
+                resSubTitle: "ഓർഗനൈസേഷണൽ കമ്മ്യൂണിക്കേഷൻ അടിസ്ഥാനമാക്കി തയ്യാറാക്കിയ റിപ്പോർട്ട്.",
+                secOverview: "1. അടിസ്ഥാന സ്വഭാവ ഘടന",
+                secGrowth: "2. വ്യക്തിഗത വളർച്ചയ്ക്കുള്ള തന്ത്രങ്ങൾ",
+                secCross: "3. പരസ്പര സഹകരണത്തിനുള്ള ഘടന",
+                lblEagle: "കഴുകൻ (Eagle)",
+                lblPeacock: "മയിൽ (Peacock)",
+                lblDove: "പ്രാവ് (Dove)",
+                lblOwl: "മൂങ്ങ (Owl)",
+                lblDominant: "പ്രധാന ശൈലി",
+                lblSecondary: "രണ്ടാം ശൈലി",
+                btnPrint: "റിപ്പോർട്ട് പ്രിന്റ് ചെയ്യുക",
+                btnDlTxt: "ടെക്സ്റ്റ് ഫയൽ ഡൗൺലോഡ് ചെയ്യുക (.txt)",
+                btnDlHtml: "HTML ഫയൽ ഡൗൺലോഡ് ചെയ്യുക",
+                btnResetAll: "വീണ്ടും പരീക്ഷിക്കുക"
+            }
+        };
+
+        const questions = [
+            {
+                id: 1,
+                category: "Decision making",
+                en: "When faced with an urgent organizational challenge, what is your immediate default action?",
+                ml: "ഒരു അടിയന്തിര ഓർഗനൈസേഷണൽ വെല്ലുവിളി നേരിടുമ്പോൾ, നിങ്ങളുടെ ഉടനടിയുള്ള പ്രതികരണം എന്താണ്?",
+                options: [
+                    { bird: "eagle", en: "Take instant control, decide immediately, and drive the team toward fast execution.", ml: "ഉടൻ തന്നെ നിയന്ത്രണം ഏറ്റെടുക്കുക, വേഗത്തിൽ തീരുമാനമെടുക്കുക, ടീമിനെ വേഗത്തിലുള്ള നടത്തിപ്പിലേക്ക് നയിക്കുക." },
+                    { bird: "peacock", en: "Brainstorm dynamically with the entire ecosystem, motivating everyone to participate with enthusiasm.", ml: "മുഴുവൻ ആളുകളുമായി ചർച്ച ചെയ്യുക, എല്ലാവരെയും ആവേശത്തോടെ പങ്കെടുക്കാൻ പ്രേരിപ്പിക്കുക." },
+                    { bird: "dove", en: "Consult extensively to build deep consensus and ensure no individual feels disrupted or stressed.", ml: "ആരുടെയും മനസ്സ് വിഷമിക്കാതെ എല്ലാവരുടെയും അഭിപ്രായം സമവായത്തിലൂടെ ക്രോഡീകരിക്കുക." },
+                    { bird: "owl", en: "Pause systematically, gather exhaustive granular data, and analyze variables before arriving at conclusions.", ml: "വ്യത്യസ്ത വിവരങ്ങൾ ശേഖരിച്ച്, കൃത്യമായി വിശകലനം ചെയ്ത ശേഷം മാത്രം തീരുമാനമെടുക്കുക." }
+                ]
+            },
+            {
+                id: 2,
+                category: "Communication",
+                en: "Which style best describes your typical daily professional interaction layout?",
+                ml: "നിങ്ങളുടെ ദൈനംദിന പ്രൊഫഷണൽ ആശയവിനിമയ ശൈലി ഏതാണ് കൂടുതൽ പ്രതിഫലിപ്പിക്കുന്നത്?",
+                options: [
+                    { bird: "eagle", en: "Direct, concise, laser-focused on bottom-line results, ignoring unnecessary small talk.", ml: "നേരിട്ടുള്ള, ചുരുങ്ങിയ വിവരണമുള്ള, അനാവശ്യമായ സംസാരങ്ങൾ ഒഴിവാക്കിയുള്ള ശൈലി." },
+                    { bird: "peacock", en: "Highly expressive, full of narrative color, engaging, and deeply motivational.", ml: "ആളുകളെ ആകർഷിക്കുന്ന തരത്തിലുള്ള, ആവേശഭരിതമായ സംസാരം." },
+                    { bird: "dove", en: "Warm, empathetic, actively listening to personal context, maintaining absolute safety.", ml: "സൗമ്യമായ, മറ്റുള്ളവരെ ശ്രദ്ധയോടെ കേൾക്കുന്ന, സുരക്ഷിതത്വം ഉറപ്പുവരുത്തുന്ന ശൈലി." },
+                    { bird: "owl", en: "Extremely structured, evidence-backed, precise, and centered completely around objective facts.", ml: "വസ്തുതകളെയും തെളിവുകളെയും അടിസ്ഥാനമാക്കിയുള്ള, ഘടനാപരമായ സംസാരം." }
+                ]
+            },
+            {
+                id: 3,
+                category: "Conflict handling",
+                en: "How do you navigate high-stakes personal or professional conflict within your operational division?",
+                ml: "ടീമിലെ വലിയ തർക്കങ്ങളെ നിങ്ങൾ എങ്ങനെയാണ് കൈകാര്യം ചെയ്യുന്നത്?",
+                options: [
+                    { bird: "eagle", en: "Confront the issue directly, lay down conditions, and enforce immediate resolution.", ml: "പ്രശ്നങ്ങളെ നേരിട്ട് നേരിടുക, ഉപാധികൾ വെയ്ക്കുക, ഉടനടി പരിഹാരം നടപ്പിലാക്കുക." },
+                    { bird: "peacock", en: "Use tactical humor, charm, and emotional persuasion to diffuse tension and re-align perspectives.", ml: "ഹാസ്യം ഉപയോഗിച്ചോ വൈകാരികമായി സ്വാധീനിച്ചോ പ്രശ്നത്തിന്റെ തീവ്രത കുറയ്ക്കുക." },
+                    { bird: "dove", en: "Smooth over differences, emphasize shared values, and suppress conflict to preserve harmony.", ml: "വ്യത്യാസങ്ങൾ പരിഹരിച്ച്, എല്ലാവരുടെയും ഐക്യത്തിന് മുൻഗണന നൽകി സമാധാനാന്തരീക്ഷം നിലനിർത്തുക." },
+                    { bird: "owl", en: "Analyze the root cause systematically, citing protocols and logical data to resolve arguments step-by-step.", ml: "പ്രശ്നത്തിന്റെ അടിസ്ഥാന കാരണം വിശകലനം ചെയ്ത് നിയമങ്ങളും വസ്തുതകളും അനുസരിച്ച് പരിഹരിക്കുക." }
+                ]
+            },
+            {
+                id: 4,
+                category: "Leadership",
+                en: "What is your primary governing philosophy as an executive leader?",
+                ml: "ഒരു ലീഡർ എന്ന നിലയിൽ നിങ്ങളുടെ പ്രധാന പ്രവർത്തന തത്വശാസ്ത്രം എന്താണ്?",
+                options: [
+                    { bird: "eagle", en: "Establish aggressive targets, delegate tracking components, and demand complete accountability.", ml: "വлят ലക്ഷ്യങ്ങൾ നിശ്ചയിക്കുക, ഉത്തരവാദിത്തങ്ങൾ വിഭജിച്ചു നൽകുക, കൃത്യമായ ഫലം ആവശ്യപ്പെടുക." },
+                    { bird: "peacock", en: "Inspire through vision, build massive excitement, and catalyze individual potential via validation.", ml: "വലിയ സ്വപ്നങ്ങളിലൂടെ ആളുകളെ പ്രചോദിപ്പിക്കുക, വ്യക്തിഗത കഴിവുകളെ പ്രോത്സാഹിപ്പിക്കുക." },
+                    { bird: "dove", en: "Support from within, protect team welfare, and act as a servant leader to cultivate trust.", ml: "ടീമിന്റെ ക്ഷേമത്തിന് മുൻഗണന നൽകുക, പരസ്പര വിശ്വാസം വളർത്താൻ സഹായിക്കുക." },
+                    { bird: "owl", en: "Institute clear operational guidelines, monitor error metrics, and optimize technical precision.", ml: "കൃത്യമായ മാർഗ്ഗനിർദ്ദേശങ്ങൾ സ്ഥാപിക്കുക, പിഴവുകൾ നിരീക്ഷിക്കുക, കാര്യക്ഷമത വർദ്ധിപ്പിക്കുക." }
+                ]
+            },
+            {
+                id: 5,
+                category: "Teamwork",
+                en: "When collaborating inside a multi-disciplinary project team, you default to:",
+                ml: "ഒരു സംയുക്ത പ്രോജക്റ്റിൽ സഹകരിച്ച് പ്രവർത്തിക്കുമ്പോൾ നിങ്ങൾ സാധാരണയായി:",
+                options: [
+                    { bird: "eagle", en: "Taking charge of milestones and driving the operational execution rhythm forcefully.", ml: "പ്രവർത്തനങ്ങളുടെ നിയന്ത്രണം ഏറ്റെടുക്കുകയും സമയബന്ധിതമായി കാര്യങ്ങൾ നടത്തിക്കുകയോ ചെയ്യും." },
+                    { bird: "peacock", en: "Generating energetic creative ideas, marketing our success internally, and boosting morale.", ml: "പുതിയ ആശയങ്ങൾ പങ്കുവെക്കുകയും ടീമിന്റെ ആവേശം വർദ്ധിപ്പിക്കുകയും ചെയ്യും." },
+                    { bird: "dove", en: "Ensuring deep cross-functional harmony, checking team health, and supporting heavy workloads.", ml: "ടീമിലെ എല്ലാവരും തമ്മിൽ നല്ല ബന്ധത്തിലാണെന്ന് ഉറപ്പാക്കുകയും സഹായങ്ങൾ നൽകുകയും ചെയ്യും." },
+                    { bird: "owl", en: "Documenting systems, designing quality parameters, and checking logic flows rigorously.", ml: "സിസ്റ്റങ്ങൾ രേഖപ്പെടുത്തുക, ഗുണനിലവാരം പരിശോധിക്കുക, കൃത്യത ഉറപ്പാക്കുക എന്നിവ ചെയ്യും." }
+                ]
+            },
+            {
+                id: 6,
+                category: "Motivation",
+                en: "What environmental factor triggers your highest levels of engagement and career satisfaction?",
+                ml: "നിങ്ങൾക്ക് ജോലിയിൽ ഏറ്റവും കൂടുതൽ സംതൃപ്തി നൽകുന്ന ഘടകം എന്താണ്?",
+                options: [
+                    { bird: "eagle", en: "Autonomy, high-stakes competition, authority, and explicit power to execute outcomes.", ml: "സ്വയംഭരണാധികാരം, മത്സരാത്മകമായ അന്തരീക്ഷം, അധികാരം എന്നിവ ലഭിക്കുന്നത്." },
+                    { bird: "peacock", en: "Public validation, widespread social praise, high visibility, and creative flexibility.", ml: "അംഗീകാരങ്ങൾ, പൊതുവേദിയിലെ പ്രശംസകൾ, മികച്ച ദൃശ്യപരത എന്നിവ ലഭിക്കുന്നത്." },
+                    { bird: "dove", en: "Predictable schedules, deep continuous relationships, safety, and a calm working cadence.", ml: "സുരക്ഷിതത്വം, മികച്ച സൗഹൃദങ്ങൾ, ശാന്തമായ പ്രവർത്തന അന്തരീക്ഷം എന്നിവ ലഭിക്കുന്നത്." },
+                    { bird: "owl", en: "Opportunities to build highly complex systems, process data carefully, and gain clear domain expertise.", ml: "സങ്കീർണ്ണമായ വിവരങ്ങൾ വിശകലനം ചെയ്യാനും വൈദഗ്ദ്ധ്യം തെളിയിക്കാനുമുള്ള അവസരങ്ങൾ." }
+                ]
+            },
+            {
+                id: 7,
+                category: "Planning",
+                en: "How do you map out annual strategies or large-scale transformation timelines?",
+                ml: "വലിയ ബിസിനസ്സ് തന്ത്രങ്ങളും പദ്ധതികളും നിങ്ങൾ എങ്ങനെയാണ് ആസൂത്രണം ചെയ്യുന്നത്?",
+                options: [
+                    { bird: "eagle", en: "Focus entirely on macro-objectives and end results, filling minor detail frameworks later.", ml: "വലിയ ലക്ഷ്യങ്ങളിലും ഫലങ്ങളിലും മാത്രം ശ്രദ്ധ കേന്ദ്രീകരിക്കുന്നു, വിശദാംശങ്ങൾ പിന്നീട് തീരുമാനിക്കുന്നു." },
+                    { bird: "peacock", en: "Design sweeping innovative concepts, selling the big future image enthusiastically to stakeholders.", ml: "വലിയ ഭാവി സ്വപ്നങ്ങൾ രൂപപ്പെടുത്തുകയും അത് മറ്റുള്ളവർക്ക് ആവേശത്തോടെ പങ്കുവെക്കുകയും ചെയ്യുന്നു." },
+                    { bird: "dove", en: "Review historical resource paces, ensuring milestones do not overwhelm existing staff structures.", ml: "നിലവിലുള്ള ജീവനക്കാർക്ക് അമിത ജോലിഭാരം ഉണ്ടാകാത്ത രീതിയിൽ പടിപടിയായി ആസൂത്രണം ചെയ്യുന്നു." },
+                    { bird: "owl", en: "Construct micro-level spreadsheets with conditional flows, contingency matrices, and absolute dependencies.", ml: "എല്ലാവിധ സാധ്യതകളും കണക്കിലെടുത്ത് മൈക്രോ ലെവൽ സ്പ്രെഡ്ഷീറ്റുകൾ ഉപയോഗിച്ച് കൃത്യമായി പ്ലാൻ ചെയ്യുന്നു." }
+                ]
+            },
+            {
+                id: 8,
+                category: "Problem solving",
+                en: "When a complex architectural system break occurs, what is your engineering/analytical response?",
+                ml: "ഒരു സിസ്റ്റത്തിൽ വലിയ തകരാർ ഉണ്ടായാൽ നിങ്ങളുടെ പ്രതികരണം എങ്ങനെയായിരിക്കും?",
+                options: [
+                    { bird: "eagle", en: "Cut through layers of bureaucracy immediately, execute tactical fix options, and restore functionality.", ml: "നൂലാമാലകൾ ഒഴിവാക്കി തകരാർ ഉടൻ പരിഹരിക്കാൻ നേരിട്ടുള്ള നടപടികൾ സ്വീകരിക്കുന്നു." },
+                    { bird: "peacock", en: "Brainstorm dynamic multi-directional solutions out-of-the-box, leveraging immediate external connections.", ml: "പുതിയതും വ്യത്യസ്തവുമായ പരിഹാരങ്ങൾ കണ്ടെത്താൻ സഹപ്രവർത്തകരുമായി ചേർന്ന് ആലോചിക്കുന്നു." },
+                    { bird: "dove", en: "Gather affected parties together, defuse operational panic, and handle the failure collective-wide.", ml: "ബാധിക്കപ്പെട്ട എല്ലാവരെയും ഒരുമിച്ചു കൂട്ടി പരിഭ്രാന്തി ഒഴിവാക്കി ഒരുമിച്ച് പ്രശ്നം പരിഹരിക്കുന്നു." },
+                    { bird: "owl", en: "Trace entire diagnostic data sets up to source logs, isolate technical anomalies, and apply root remedies.", ml: "ഡാറ്റകൾ പൂർണ്ണമായി പരിശോധിച്ച്, യഥാർത്ഥ തകരാർ കണ്ടെത്തി ശാശ്വത പരിഹാരം കാണുന്നു." }
+                ]
+            },
+            {
+                id: 9,
+                category: "Customer interaction",
+                en: "How do you systematically handle a highly irate corporate client or distribution partner?",
+                ml: "ദേഷ്യപ്പെട്ടിരിക്കുന്ന ഒരു കസ്റ്റമറെയോ ബിസിനസ്സ് പങ്കാളിയെയോ നിങ്ങൾ എങ്ങനെ കൈകാര്യം ചെയ്യും?",
+                options: [
+                    { bird: "eagle", en: "Take immediate command, drive straight to economic concessions or tangible recovery terms.", ml: "നേരിട്ട് കാര്യത്തിലേക്ക് കടന്ന് അവർക്കുള്ള കൃത്യമായ പരിഹാരമോ ആനുകൂല്യമോ വേഗത്തിൽ പ്രഖ്യാപിക്കുന്നു." },
+                    { bird: "peacock", en: "Use dynamic storytelling and emotional alignment to re-establish personal rapport and loyalty.", ml: "സംഭാഷണ ചാതുര്യത്തിലൂടെയും സൗഹൃദത്തിലൂടെയും അവരുടെ ദേഷ്യം തണുപ്പിക്കാൻ ശ്രമിക്കുന്നു." },
+                    { bird: "dove", en: "Listen patiently with profound empathy, validate their feelings completely, and absorb frustration safely.", ml: "അങ്ങേയറ്റത്തെ ക്ഷമയോടെ കേൾക്കുകയും അവരുടെ വിഷമങ്ങൾ ഉൾക്കൊണ്ട് ആശ്വസിപ്പിക്കുകയും ചെയ്യുന്നു." },
+                    { bird: "owl", en: "Present exhaustive event timelines, logs, and compliance contracts to objectively verify realities.", ml: "കൃത്യമായ വിവരങ്ങളും കരാറുകളും നിയമങ്ങളും കാണിച്ച് വസ്തുതാപരമായി കാര്യങ്ങൾ ബോധ്യപ്പെടുത്തുന്നു." }
+                ]
+            },
+            {
+                id: 10,
+                category: "Work habits",
+                en: "Your natural workspace and task management configuration looks like:",
+                ml: "നിങ്ങളുടെ ഡെസ്കും ജോലിസ്ഥലവും ക്രമീകരണങ്ങളും സാധാരണയായി എങ്ങനെ കാണപ്പെടുന്നു?",
+                options: [
+                    { bird: "eagle", en: "Minimalist, action-focused, optimized entirely around processing immediate execution items.", ml: "ലളിതമായ, അടിയന്തിര കാര്യങ്ങൾ വേഗത്തിൽ ചെയ്യാൻ സഹായിക്കുന്ന രീതിയിലുള്ള ക്രമീകരണം." },
+                    { bird: "peacock", en: "Vibrant, full of past awards, visual markers, highly unique but slightly cluttered items.", ml: "അവാർഡുകളും ചിത്രങ്ങളും നിറഞ്ഞ, ആകർഷകമായ എന്നാൽ അല്പം ക്രമം കുറഞ്ഞ രീതിയിൽ." },
+                    { bird: "dove", en: "Comfortable, warm, featuring team memories or personal elements to feel rooted.", ml: "ടീം ഓർമ്മകളും വ്യക്തിപരമായ കാര്യങ്ങളും ഉൾപ്പെടുത്തിയ സുഖപ്രദമായ അന്തരീക്ഷം." },
+                    { bird: "owl", en: "Meticulously ordered, files categorized by explicit labels, highly clean and logical.", ml: "എല്ലാം കൃത്യമായ ലേബലുകളോടെ വർഗ്ഗീകരിച്ച് വച്ചിരിക്കുന്ന അതീവ വൃത്തിയുള്ള ഡെസ്ക്." }
+                ]
+            },
+            {
+                id: 11,
+                category: "Professional behavior",
+                en: "Under intense multi-directional project stress, you are most likely to display:",
+                ml: "അമിതമായ ജോലി സമ്മർദ്ദമുള്ള ഘട്ടങ്ങളിൽ നിങ്ങൾ എങ്ങനെയായിരിക്കും പെരുമാറു?",
+                options: [
+                    { bird: "eagle", en: "Impatience, sharp demanding language, and direct aggressive driving parameters.", ml: "ക്ഷമയില്ലായ്മ പ്രകടിപ്പിക്കുകയും വേഗത്തിൽ കാര്യങ്ങൾ തീർക്കാൻ കർശനമായി ആവശ്യപ്പെടുകയും ചെയ്യും." },
+                    { bird: "peacock", en: "Over-extended commitments, talking too fast, and abandoning documentation focus entirely.", ml: "അമിതമായി കാര്യങ്ങൾ ഏറ്റെടുക്കുകയും കൃത്യമായ രേഖപ്പെടുത്തലുകൾ മറക്കുകയും ചെയ്യും." },
+                    { bird: "dove", en: "Passive resistance, inward withdrawal, and extreme difficulty making unpopular calls.", ml: "ഉൾവലിയാനും മറ്റുള്ളവരോട് വിയോജിപ്പുകൾ തുറന്നു പറയാൻ മടിക്കാനും സാധ്യതയുണ്ട്." },
+                    { bird: "owl", en: "Hyper-fixation on microscopic formatting errors, over-analyzing data, and slowing down deployments.", ml: "ചെറിയ പിഴവുകളിൽ അമിതമായി ശ്രദ്ധ കേന്ദ്രീകരിച്ച് കാര്യങ്ങൾ വൈകിപ്പിക്കാൻ സാധ്യതയുണ്ട്." }
+                ]
+            },
+            {
+                id: 12,
+                category: "Motivation",
+                en: "Which reward vector makes you feel most recognized inside your enterprise infrastructure?",
+                ml: "സ്ഥാപനത്തിൽ നിന്ന് ലഭിക്കുന്ന ഏത് പുരസ്കാരമാണ് നിങ്ങളെ ഏറ്റവും കൂടുതൽ സന്തോഷിപ്പിക്കുക?",
+                options: [
+                    { bird: "eagle", en: "An accelerated absolute fast-track promotion to high operational command nodes.", ml: "ഉയർന്ന അധികാരമുള്ള പദവികളിലേക്കുള്ള വേഗത്തിലുള്ള പ്രമോഷൻ." },
+                    { bird: "peacock", en: "An organizational award gala presentation in front of the entire company.", ml: "മുഴുവൻ ജീവനക്കാരുടെയും മുന്നിൽ വച്ച് നൽകുന്ന മികച്ച പ്രകടനം കാഴ്ചവെച്ചവർക്കുള്ള അവാർഡ്." },
+                    { bird: "dove", en: "A heartfelt private message from a colleague expressing gratitude for critical support.", ml: "തങ്ങൾ നൽകിയ പിന്തുണയ്ക്ക് സഹപ്രവർത്തകർ നൽകുന്ന ആത്മാർത്ഥമായ നന്ദി വാക്കുകൾ." },
+                    { bird: "owl", en: "Being selected to architect complex multi-million data migrations or core engineering plans.", ml: "സങ്കീർണ്ണമായ സാങ്കേതിക പദ്ധതികൾ രൂപകൽപ്പന ചെയ്യാനുള്ള പ്രധാന ചുമതല ലഭിക്കുന്നത്." }
+                ]
+            },
+            {
+                id: 13,
+                category: "Communication",
+                en: "In business meetings, your primary interaction contribution consists of:",
+                ml: "ബിസിനസ്സ് മീറ്റിംഗുകളിൽ നിങ്ങളുടെ പ്രധാന പങ്കാളിത്തം എങ്ങനെയുള്ളതാണ്?",
+                options: [
+                    { bird: "eagle", en: "Interrupting long theoretical loops to push for immediate decisions.", ml: "തീരുമാനങ്ങൾ വേഗത്തിലാക്കാൻ അനാവശ്യമായ നീണ്ട ചർച്ചകളിൽ ഇടപെടുന്നു." },
+                    { bird: "peacock", en: "Pitching energetic stories and inspiring optimistic action views.", ml: "ആവേശകരമായ ആശയങ്ങളും ഭാവി പ്രതീക്ഷകളും പങ്കുവെക്കുന്നു." },
+                    { bird: "dove", en: "Validating participant feelings and keeping the discussion friendly.", ml: "എല്ലാവരുടെയും അഭിപ്രായങ്ങളെ മാനിക്കുകയും അന്തരീക്ഷം സൗഹൃദപരമായി സൂക്ഷിക്കുകയും ചെയ്യുന്നു." },
+                    { bird: "owl", en: "Highlighting discrepancies in projections and bringing up factual parameters.", ml: "കണക്കുകളിലെയും വിവരങ്ങളിലെയും പിഴവുകൾ ചൂണ്ടിക്കാണിക്കുന്നു." }
+                ]
+            },
+            {
+                id: 14,
+                category: "Decision making",
+                en: "When given partial data vectors to formulate an immediate product direction, you:",
+                ml: "ഒരു ഉൽപ്പന്നത്തിന്റെ വികസനത്തിനായി അപൂർണ്ണമായ വിവരങ്ങൾ മാത്രം ലഭിക്കുമ്പോൾ നിങ്ങൾ:",
+                options: [
+                    { bird: "eagle", en: "Trust your raw execution intuition and execute immediately regardless.", ml: "സ്വന്തം കഴിവുകളിൽ വിശ്വസിച്ച് ഉടൻ തന്നെ മുന്നോട്ട് പോകുന്നു." },
+                    { bird: "peacock", en: "Hype up the narrative opportunity and push ideas to testing fast.", ml: "അവസരങ്ങളെ ആവേശത്തോടെ കണ്ട് പരീക്ഷണങ്ങൾ വേഗത്തിലാക്കാൻ നിർദ്ദേശിക്കുന്നു." },
+                    { bird: "dove", en: "Seek confirmation from closest team peers to divide existential risk profiles.", ml: "അപകടസാധ്യതകൾ ഒഴിവാക്കാൻ സഹപ്രവർത്തകരുമായി ആലോചിക്കുന്നു." },
+                    { bird: "owl", en: "Refuse to execute until comprehensive data validation checks complete.", ml: "വിവരങ്ങൾ പൂർണ്ണമായി പരിശോധിക്കുന്നത് വരെ തീരുമാനം എടുക്കാൻ വിസമ്മതിക്കുന്നു." }
+                ]
+            },
+            {
+                id: 15,
+                category: "Conflict handling",
+                en: "If a peer challenges your operational authority openly, you:",
+                ml: "ഒരു സഹപ്രവർത്തകൻ നിങ്ങളുടെ പ്രവർത്തന അധികാരത്തെ പരസ്യമായി ചോദ്യം ചെയ്താൽ:",
+                options: [
+                    { bird: "eagle", en: "Counter-attack decisively and reinforce organizational structures immediately.", ml: "അതിനെ ശക്തമായി നേരിടുകയും തന്റെ അധികാരം വ്യക്തമാക്കുകയും ചെയ്യുന്നു." },
+                    { bird: "peacock", en: "Use dynamic charisma to win the surrounding room over socially.", ml: "തന്റെ പ്രഭാവം ഉപയോഗിച്ച് മറ്റുള്ളവരുടെ പിന്തുണ നേടിയെടുക്കുന്നു." },
+                    { bird: "dove", en: "De-escalate carefully, scheduling private clear reconciliation sessions.", ml: "പ്രശ്നം വഷളാക്കാതെ വ്യക്തിപരമായി സംസാരിച്ച് പരിഹരിക്കാൻ ശ്രമിക്കുന്നു." },
+                    { bird: "owl", en: "Provide deep audit logs that clearly validate your positioning.", ml: "തന്റെ നിലപാട് ശരിയാണെന്ന് തെളിയിക്കുന്ന കൃത്യമായ രേഖകൾ ഹാജരാക്കുന്നു." }
+                ]
+            },
+            {
+                id: 16,
+                category: "Leadership",
+                en: "When your business unit underperforms on quarterly key parameters, you:",
+                ml: "നിങ്ങളുടെ ബിസിനസ്സ് യൂണിറ്റ് വിചാരിച്ച ഫലം തരാതിരിക്കുമ്പോൾ നിങ്ങൾ ആദ്യം ചെയ്യുന്നത്:",
+                options: [
+                    { bird: "eagle", en: "Enforce aggressive course-corrections and replace weak links.", ml: "ശക്തമായ മാറ്റങ്ങൾ വരുത്തുകയും വീഴ്ച വരുത്തിയവർക്കെതിരെ നടപടിയെടുക്കുകയും ചെയ്യുന്നു." },
+                    { bird: "peacock", en: "Deliver high-energy motivational speeches to transform focus layouts.", ml: "ജീവനക്കാരുടെ ആവേശം തിരിച്ചുപിടിക്കാൻ പ്രചോദനാത്മകമായ പ്രസംഗങ്ങൾ നടത്തുന്നു." },
+                    { bird: "dove", en: "Listen to team feedback to locate burnout zones and comfort workers.", ml: "ജീവനക്കാരുടെ ബുദ്ധിമുട്ടുകൾ കേട്ടറിഞ്ഞ് അവർക്ക് മാനസിക പിന്തുണ നൽകുന്നു." },
+                    { bird: "owl", en: "Initiate exhaustive operational audits to track exact leaks.", ml: "വീഴ്ചകൾ കൃത്യമായി കണ്ടെത്താൻ വിശദമായ പരിശോധനകൾ നടത്തുന്നു." }
+                ]
+            },
+            {
+                id: 17,
+                category: "Teamwork",
+                en: "In a team brainstorming session, you feel most valued when:",
+                ml: "ഒരു ടീം ചർച്ചയിൽ നിങ്ങൾക്ക് എപ്പോഴാണ് ഏറ്റവും കൂടുതൽ ബഹുമാനം തോന്നുന്നത്?",
+                options: [
+                    { bird: "eagle", en: "Your action track is selected for immediate system-wide deployment.", ml: "നിങ്ങളുടെ പ്രവർത്തന പദ്ധതി ഉടനടി നടപ്പിലാക്കാൻ തിരഞ്ഞെടുക്കുമ്പോൾ." },
+                    { bird: "peacock", en: "Your creative insight triggers energetic applause from participants.", ml: "നിങ്ങളുടെ ആശയങ്ങൾ എല്ലാവരും കൈയടിച്ച് പ്രോത്സാഹിപ്പിക്കുമ്പോൾ." },
+                    { bird: "dove", en: "Your presence brings stability and mutual trust to the surface.", ml: "നിങ്ങളുടെ സാന്നിധ്യം പരസ്പര വിശ്വാസവും സമാധാനവും നൽകുന്നു എന്ന് കാണുമ്പോൾ." },
+                    { bird: "owl", en: "Your analytical calculations pass all quality assessment barriers.", ml: "നിങ്ങളുടെ കണക്കുകൂട്ടലുകൾ കൃത്യമാണെന്ന് സാങ്കേതികമായി തെളിയുമ്പോൾ." }
+                ]
+            },
+            {
+                id: 18,
+                category: "Planning",
+                en: "Your core structural view toward deadlines can be summarized as:",
+                ml: "ജോലികൾ തീർക്കേണ്ട അവസാന തീയതികളെ (Deadlines) നിങ്ങൾ എങ്ങനെ കാണുന്നു?",
+                options: [
+                    { bird: "eagle", en: "Absolute imperatives that must be met at any personal cost.", ml: "ഏതുവിധേനയും നിശ്ചിത സമയത്തിനുള്ളിൽ കാര്യങ്ങൾ തീർക്കണം എന്ന് കരുതുന്നു." },
+                    { bird: "peacock", en: "Fluid milestones that can be negotiated with good presentation.", ml: "നല്ല രീതിയിൽ സംസാരിച്ച് മാറ്റാൻ കഴിയുന്ന തീയതികളായി കാണുന്നു." },
+                    { bird: "dove", en: "Targets achieved best through calm pacing without stressing personnel.", ml: "ജീവനക്കാരെ ബുദ്ധിമുട്ടിക്കാതെ ശാന്തമായി ചെയ്യേണ്ട കാര്യങ്ങളായി കാണുന്നു." },
+                    { bird: "owl", en: "Calculated structural dates based on logical network diagrams.", ml: "കൃത്യമായ കണക്കുകൂട്ടലുകൾ പ്രകാരം നിശ്ചയിച്ച തീയതികളായി കാണുന്നു." }
+                ]
+            },
+            {
+                id: 19,
+                category: "Problem solving",
+                en: "When an entirely new unprecedented market crisis develops, you:",
+                ml: "വിപണിയിൽ അപ്രതീക്ഷിതമായ പുതിയ പ്രതിസന്ധികൾ ഉണ്ടാകുമ്പോൾ നിങ്ങൾ:",
+                options: [
+                    { bird: "eagle", en: "Seize control instantly and launch offensive counter-measures.", ml: "ഉടൻ തന്നെ നിയന്ത്രണം ഏറ്റെടുത്ത് പ്രതിരോധ നടപടികൾ ആരംഭിക്കുന്നു." },
+                    { bird: "peacock", en: "Leverage PR channels and display ultimate market optimism.", ml: "ആശയവിനിമയ മാർഗ്ഗങ്ങൾ ഉപയോഗിച്ച് വിപണിയിൽ ശുഭപ്രതീക്ഷ പരത്തുന്നു." },
+                    { bird: "dove", en: "Form defensive alliances and focus on internal resource safety.", ml: "മറ്റുള്ളവരുമായി സഖ്യമുണ്ടാക്കി ആഭ്യന്തര സുരക്ഷ ഉറപ്പാക്കുന്നു." },
+                    { bird: "owl", en: "Build mathematical models to isolate specific risk probabilities.", ml: "അപകടസാധ്യതകൾ മുൻകൂട്ടി കാണാൻ ഗണിതശാസ്ത്രപരമായ മോഡലുകൾ നിർമ്മിക്കുന്നു." }
+                ]
+            },
+            {
+                id: 20,
+                category: "Customer interaction",
+                en: "When onboarding a new premium corporate channel partner, you focus on:",
+                ml: "ഒരു പുതിയ വലിയ ബിസിനസ്സ് പങ്കാളിയെ സ്വീകരിക്കുമ്പോൾ നിങ്ങളുടെ പ്രധാന ശ്രദ്ധ:",
+                options: [
+                    { bird: "eagle", en: "Stating your dominant terms clearly and securing fast volume goals.", ml: "ബിസിനസ്സ് ലക്ഷ്യങ്ങളും നിബന്ധനകളും വ്യക്തമായി പറയുന്നതിൽ." },
+                    { bird: "peacock", en: "Entertaining them magnificently and building highly vibrant relationships.", ml: "അവരെ മികച്ച രീതിയിൽ സൽക്കരിക്കുകയും നല്ല സൗഹൃദം സ്ഥാപിക്കുകയും ചെയ്യുന്നതിൽ." },
+                    { bird: "dove", en: "Providing personal assistance guarantees and deep psychological safety.", ml: "അവർക്ക് മികച്ച പിന്തുണയും പൂർണ്ണമായ സുരക്ഷിതത്വവും ഉറപ്പുനൽകുന്നതിൽ." },
+                    { bird: "owl", en: "Reviewing performance level agreements down to the smallest clause.", ml: "കരാറുകളിലെ ഓരോ ചെറിയ വ്യവസ്ഥകളും കൃത്യമായി പരിശോധിക്കുന്നതിൽ." }
+                ]
+            },
+            {
+                id: 21,
+                category: "Work habits",
+                en: "When managing daily project items, your system relies on:",
+                ml: "നിങ്ങളുടെ ദൈനംദിന ജോലികൾ കൈകാര്യം ചെയ്യാൻ നിങ്ങൾ ഉപയോഗിക്കുന്ന രീതി:",
+                options: [
+                    { bird: "eagle", en: "Aggressive prioritizing based on top strategic profit impacts.", ml: "ലാഭത്തിനും നേട്ടങ്ങൾക്കും മുൻഗണന നൽകിയുള്ള പ്രവർത്തനങ്ങൾ." },
+                    { bird: "peacock", en: "Dynamic mental task sheets driven by current operational trends.", ml: "അപ്പോഴത്തെ സാഹചര്യങ്ങൾക്കനുസരിച്ച് മാറുന്ന മാനസിക പ്ലാനുകൾ." },
+                    { bird: "dove", en: "Consistently handling items in sequence to preserve workflow peace.", ml: "ജോലിസ്ഥലത്തെ സമാധാനം നിലനിർത്താൻ ക്രമമായി കാര്യങ്ങൾ ചെയ്യുന്നത്." },
+                    { bird: "owl", en: "Comprehensive software frameworks with detailed time-logs.", ml: "കൃത്യമായ സമയവിവരങ്ങൾ രേഖപ്പെടുത്തുന്ന സോഫ്റ്റ്‌വെയർ സംവിധാനങ്ങൾ." }
+                ]
+            },
+            {
+                id: 22,
+                category: "Professional behavior",
+                en: "When someone submits poor-quality operational deliverables to you:",
+                ml: "ആരെങ്കിലും നിലവാരമില്ലാത്ത ഒരു ജോലി നിങ്ങളുടെ മുന്നിൽ സമർപ്പിച്ചാൽ:",
+                options: [
+                    { bird: "eagle", en: "Reject it sharply on the spot, demanding an instant complete rewrite.", ml: "അപ്പോൾ തന്നെ അത് നിരസിക്കുകയും വീണ്ടും ചെയ്യാൻ ആവശ്യപ്പെടുകയും ചെയ്യും." },
+                    { bird: "peacock", en: "Encourage them warmly while sketching rapid conceptual modifications.", ml: "അവരെ പ്രോത്സാഹിപ്പിച്ചുകൊണ്ട് മാറ്റങ്ങൾ വരുത്തേണ്ട രീതി പറഞ്ഞു കൊടുക്കും." },
+                    { bird: "dove", en: "Accept it quietly and silently fix the core components yourself.", ml: "അത് ശാന്തമായി സ്വീകരിച്ച് പിഴവുകൾ സ്വയം തിരുത്തും." },
+                    { bird: "owl", en: "Return an exhaustive error checklist detailing all broken norms.", ml: "വരുത്തിയ തെറ്റുകളുടെ വലിയൊരു ലിസ്റ്റ് തയ്യാറാക്കി അവർക്ക് തിരികെ നൽകും." }
+                ]
+            },
+            {
+                id: 23,
+                category: "Motivation",
+                en: "You feel most drained or mentally checked-out when:",
+                ml: "നിങ്ങൾക്ക് ജോലിയിൽ ഏറ്റവും മടുപ്പ് തോന്നുന്നത് എപ്പോഴാണ്?",
+                options: [
+                    { bird: "eagle", en: "Lacking authority and waiting for slow bureaucratic clear channels.", ml: "തീരുമാനങ്ങൾ എടുക്കാൻ അധികാരമില്ലാതെ കാത്തിരിക്കേണ്ടി വരുമ്പോൾ." },
+                    { bird: "peacock", en: "Forced into silent isolation working on repetitive static databases.", ml: "ആരുമായും സംസാരിക്കാതെ ഒരേ തരം ഡാറ്റകളിൽ മാത്രം ജോലി ചെയ്യേണ്ടി വരുമ്പോൾ." },
+                    { bird: "dove", en: "Surrounded by continuous highly aggressive personal arguments.", ml: "ടീമിൽ നിരന്തരം വഴക്കുകളും മത്സരങ്ങളും ഉണ്ടാകുമ്പോൾ." },
+                    { bird: "owl", en: "Forced to release products containing verified technical defects.", ml: "പിഴവുകളുണ്ടെന്ന് അറിഞ്ഞുകൊണ്ട് തന്നെ ഒരു ഉൽപ്പന്നം പുറത്തിറക്കേണ്ടി വരുമ്പോൾ." }
+                ]
+            },
+            {
+                id: 24,
+                category: "Professional behavior",
+                en: "Your core objective contribution value to an organization is your:",
+                ml: "ഒരു സ്ഥാപനത്തിന് നിങ്ങളിൽ നിന്ന് ലഭിക്കുന്ന ഏറ്റവും വലിയ മൂല്യം:",
+                options: [
+                    { bird: "eagle", en: "Fearless execution drive that translates directly to high profitability.", ml: "ലാഭം വർദ്ധിപ്പിക്കാൻ സഹായിക്കുന്ന ഭയമില്ലാത്ത പ്രവർത്തന മികവ്." },
+                    { bird: "peacock", en: "Unmatched creative brand marketing and dynamic relational networking.", ml: "മികച്ച ആശയവിനിമയത്തിലൂടെ പുതിയ ബന്ധങ്ങൾ ഉണ്ടാക്കാനുള്ള കഴിവ്." },
+                    { bird: "dove", en: "Enormous loyalty stability that anchors internal retention.", ml: "സ്ഥാപനത്തോട് കാണിക്കുന്ന വിശ്വസ്തതയും ഒത്തൊരുമയും." },
+                    { bird: "owl", en: "Flawless engineering compliance that eliminates risk variables entirely.", ml: "അപകടസാധ്യതകൾ പൂർണ്ണമായും ഒഴിവാക്കുന്ന മികച്ച സാങ്കേതിക കൃത്യത." }
+                ]
+            }
+        ];
+
+        // Behavioral Profile Intelligence Knowledge Engine
+        const profileIntelligence = {
+            eagle: {
+                titleEn: "Strategic Commander (Eagle)",
+                titleMl: "സ്ട്രാറ്റജിക് കമാൻഡർ (കഴുകൻ)",
+                descEn: "You exhibit strong Eagle behavioral patterns. You operate with high autonomy, focusing laser-like vision onto enterprise objectives. You handle challenges with immediate decisive execution, motivating teams via high performance bars.",
+                descMl: "നിങ്ങൾ കഴുകന്റെ (Eagle) സ്വഭാവരീതികൾ കൂടുതൽ കാണിക്കുന്നു. വ്യക്തമായ ലക്ഷ്യങ്ങളോടെയും സ്വയംഭരണാധികാരത്തോടെയും നിങ്ങൾ കാര്യങ്ങൾ വേഗത്തിൽ നടപ്പിലാക്കുന്നു. വലിയ വെല്ലുവിളികൾ നേരിടാൻ നിങ്ങൾ പ്രാപ്തനാണ്.",
+                leadEn: "Command-driven, transformative, high-intensity ownership.",
+                leadMl: "അധികാരത്തോടെ മുന്നിൽ നിന്ന് നയിക്കുന്ന ശൈലി, ഉയർന്ന ഉത്തരവാദിത്തബോധം.",
+                commEn: "Direct, concise, actionable, performance-oriented.",
+                commMl: "നേരിട്ടുള്ള, വ്യക്തമായ, ഫലപ്രാപ്തിക്ക് മുൻഗണന നൽകുന്ന ആശയവിനിമയം.",
+                motivators: {
+                    en: ["Absolute functional autonomy", "High stakes bottom-line targets", "Direct operational command nodes"],
+                    ml: ["പൂർണ്ണമായ പ്രവർത്തന സ്വാതന്ത്ര്യം", "വലിയ ബിസിനസ്സ് ലക്ഷ്യങ്ങൾ", "തീരുമാനങ്ങൾ എടുക്കാനുള്ള അധികാരം"]
+                },
+                stressors: {
+                    en: ["Slow consensus cycles", "Micro-management loops", "Incompetence or low work rate"],
+                    ml: ["അനാവശ്യമായ കാലതാമസം", "സ്വാതന്ത്ര്യക്കുറവ്", "മന്ദഗതിയിലുള്ള പ്രവർത്തനങ്ങൾ"]
+                },
+                contributionEn: "Drives explosive operational turnarounds, terminates stagnation, and enforces bottom-line health.",
+                contributionMl: "ബിസിനസ്സ് ലക്ഷ്യങ്ങൾ വേഗത്തിൽ കൈവരിക്കാനും പ്രതിസന്ധികൾ മറികടക്കാനും സഹായിക്കുന്നു.",
+                opps: {
+                    en: ["Perceived as overly aggressive", "Impatience with detailed administration", "Underestimating emotional variables"],
+                    ml: ["അമിത ശാഠ്യക്കാരനായി മുദ്രകുത്തപ്പെടാൻ സാധ്യത", "ചെറിയ വിശദാംശങ്ങൾ ശ്രദ്ധിക്കാതിരിക്കൽ", "മറ്റുള്ളവരുടെ വികാരങ്ങൾ അവഗണിക്കൽ"]
+                },
+                actions: {
+                    en: ["Practice deliberate active listening parameters.", "Incorporate structured buffer periods for long-term data planning.", "Deploy empathy-driven validation techniques with peers."],
+                    ml: ["മറ്റുള്ളവരുടെ അഭിപ്രായങ്ങൾ ശ്രദ്ധയോടെ കേൾക്കാൻ ശീലിക്കുക.", "ദീർഘകാല പ്ലാനിംഗുകൾക്കായി സമയം നീക്കിവെക്കുക.", "സഹപ്രവർത്തകരോട് കൂടുതൽ സൗമ്യമായി പെരുമാറുക."]
+                }
+            },
+            peacock: {
+                titleEn: "Inspiring Catalyst (Peacock)",
+                titleMl: "ഇൻസ്പൈറിങ് കാറ്റലിസ്റ്റ് (മയിൽ)",
+                descEn: "You exhibit core Peacock features. Highly vibrant, expressive, and relationally driven, you inject infectious optimism into the workspace ecosystem. You excel at motivating external networks and pitching high-growth visions.",
+                descMl: "നിങ്ങൾ മയിലിന്റെ (Peacock) സ്വഭാവരീതികൾ കൂടുതൽ കാണിക്കുന്നു. സജീവവും ആവേശഭരിതവുമായ പെരുമാറ്റത്തിലൂടെ നിങ്ങൾ ജോലിസ്ഥലത്ത് നല്ലൊരു അന്തരീക്ഷം സൃഷ്ടിക്കുന്നു. ആളുകളെ ആകർഷിക്കാനും ബന്ധങ്ങൾ സ്ഥാപിക്കാനും മിടുക്കനാണ്.",
+                leadEn: "Charismatic, visionary, promotional, energy-infused.",
+                leadMl: "ആകർഷകമായ നേതൃത്വ ശൈലി, പുതിയ ആശയങ്ങൾ പ്രോത്സാഹിപ്പിക്കുന്ന രീതി.",
+                commEn: "Narrative-rich, emotionally resonant, persuasive.",
+                commMl: "ആളുകളെ ആകർഷിക്കുന്ന തരത്തിലുള്ള, വൈകാരികമായി സ്വാധീനിക്കുന്ന ആശയവിനിമയം.",
+                motivators: {
+                    en: ["Widespread corporate recognition", "Social collaboration access", "Creative freedom layouts"],
+                    ml: ["പൊതുവായ അംഗീകാരങ്ങൾ", "സാമൂഹികമായ ഇടപെടലുകൾ", "ക്രിയേറ്റീവ് സ്വാതന്ത്ര്യം"]
+                },
+                stressors: {
+                    en: ["Repetitive isolated logic tasks", "Lack of social interaction channels", "Rigid operational checklists"],
+                    ml: ["ഏകാന്തമായ ജോലികൾ", "ആശയവിനിമയത്തിനുള്ള കുറവ്", "വളരെ കർശനമായ നിയമങ്ങൾ"]
+                },
+                contributionEn: "Acts as a prime brand champion, elevates internal motivation, and creates innovative disruption avenues.",
+                contributionMl: "ബ്രാണ്ടിംഗ് മികച്ചതാക്കാനും ജീവനക്കാരുടെ ആവേശം നിലനിർത്താനും സഹായിക്കുന്നു.",
+                opps: {
+                    en: ["Inconsistent project follow-through", "Aversion to detailed spreadsheet maintenance", "Over-promising volume delivery rates"],
+                    ml: ["തുടങ്ങി വെച്ച കാര്യങ്ങൾ പൂർത്തിയാക്കുന്നതിലെ കുറവ്", "വിശദമായ കണക്കുകൾ പരിശോധിക്കുന്നതിലെ മടി", "അമിതമായി കാര്യങ്ങൾ ഏറ്റെടുക്കൽ"]
+                },
+                actions: {
+                    en: ["Utilize automated digital tracking software.", "Partner with highly structured analytical profiles for execution tracking.", "Verify operational realities before publishing milestone goals."],
+                    ml: ["ഡിജിറ്റൽ ട്രാക്കിംഗ് സംവിധാനങ്ങൾ ഉപയോഗിക്കുക.", "വിവരങ്ങൾ വിശകലനം ചെയ്യാൻ മിടുക്കരായവരുമായി ചേർന്ന് പ്രവർത്തിക്കുക.", "ലക്ഷ്യങ്ങൾ പ്രഖ്യാപിക്കുന്നതിന് മുൻപ് യാഥാർത്ഥ്യങ്ങൾ പരിശോധിക്കുക."]
+                }
+            },
+            dove: {
+                titleEn: "Harmonious Anchor (Dove)",
+                titleMl: "ഹാർമോണിയസ് ആങ്കർ (പ്രാവ്)",
+                descEn: "You match the Dove orientation layout. Patient, loyal, and profoundly empathetic, you form the cultural foundation of sustainable corporate growth. You seek deep stability and consensus parameters.",
+                descMl: "നിങ്ങൾ പ്രാവിന്റെ (Dove) സ്വഭാവരീതികൾ കൂടുതൽ കാണിക്കുന്നു. ക്ഷമയും വിശ്വസ്തതയും നിറഞ്ഞ നിങ്ങൾ ടീമിന്റെ ഒത്തൊരുമയ്ക്ക് വലിയ പ്രാധാന്യം നൽകുന്നു. സമാധാനപരമായ അന്തരീക്ഷമാണ് നിങ്ങൾ ഇഷ്ടപ്പെടുന്നത്.",
+                leadEn: "Servant leadership framework, supportive, inclusive.",
+                leadMl: "എല്ലാവരെയും ഉൾക്കൊള്ളുന്ന, സഹായിക്കാൻ തയ്യാറായ നേതൃത്വ ശൈലി.",
+                commEn: "Gentle, active listener, consensus-driven, non-threatening.",
+                commMl: "സൗമ്യമായ സംസാരം, മറ്റുള്ളവരെ ശ്രദ്ധയോടെ കേൾക്കുന്ന രീതി.",
+                motivators: {
+                    en: ["Predictable continuous workflow profiles", "Collaborative team harmony", "Genuine personal validation"],
+                    ml: ["സ്ഥിരതയുള്ള ജോലി സാഹചര്യങ്ങൾ", "ടീമിലെ പരസ്പര സൗഹൃദം", "ആത്മാർത്ഥമായ അംഗീകാരം"]
+                },
+                stressors: {
+                    en: ["High friction aggressive confrontations", "Rapid continuous unstructured changes", "Unfriendly workplace politics"],
+                    ml: ["വളരെ തർക്കങ്ങളും മത്സരങ്ങളും", "പെട്ടെന്നുള്ള ആസൂത്രണമില്ലാത്ത മാറ്റങ്ങൾ", "മോശം ഓഫീസ് രാഷ്ട്രീയം"]
+                },
+                contributionEn: "Maintains elite team retention levels, diffuses internal political friction, builds immense institutional trust.",
+                contributionMl: "ജീവനക്കാർ തമ്മിലുള്ള ബന്ധം ശക്തമാക്കാനും ആഭ്യന്തര പ്രശ്നങ്ങൾ ഒഴിവാക്കാനും സഹായിക്കുന്നു.",
+                opps: {
+                    en: ["Avoiding necessary operational conflicts", "Delaying vital disciplinary changes", "Extreme vulnerability to aggressive tactics"],
+                    ml: ["ആവശ്യമായ തർക്കങ്ങളിൽ നിന്ന് പോലും ഉൾവലിയൽ", "കടുത്ത തീരുമാനങ്ങൾ എടുക്കാനുള്ള മടി", "മറ്റുള്ളവരുടെ അമിത സ്വാധീനത്തിന് വഴങ്ങുക"]
+                },
+                actions: {
+                    en: ["Establish clear personalized professional boundaries.", "View structured conflict as an essential optimization engine.", "Practice delivering firm, clear declarative negatives when required."],
+                    ml: ["വ്യക്തമായ പ്രൊഫഷണൽ അതിരുകൾ നിശ്ചയിക്കുക.", "ആരോഗ്യകരമായ വിയോജിപ്പുകൾ അത്യാവശ്യമാണെന്ന് മനസ്സിലാക്കുക.", "ആവശ്യമുള്ളപ്പോൾ 'നോ' എന്ന് പറയാൻ ശീലിക്കുക."]
+                }
+            },
+            owl: {
+                titleEn: "Systematic Architect (Owl)",
+                titleMl: "സിസ്റ്റമാറ്റിക് ആർക്കിടെക്റ്റ് (മൂങ്ങ)",
+                descEn: "You operate heavily as an Owl profile configuration. Objective, data-obsessed, and analytical, you anchor systems against compliance breakdowns. You value precision logic parameters over emotional assertions.",
+                descMl: "നിങ്ങൾ മൂങ്ങയുടെ (Owl) സ്വഭാവരീതികൾ കൂടുതൽ കാണിക്കുന്നു. വസ്തുതകൾക്കും വിവരങ്ങൾക്കും പ്രാധാന്യം നൽകുന്ന നിങ്ങൾ സിസ്റ്റത്തിന്റെ കൃത്യത ഉറപ്പാക്കാൻ ശ്രമിക്കുന്നു. അനാവശ്യ വികാരപ്രകടനങ്ങൾ നിങ്ങൾ ഇഷ്ടപ്പെടുന്നില്ല.",
+                leadEn: "Technical, process-driven, compliant, rule-focused.",
+                leadMl: "സാങ്കേതികതയ്ക്കും പ്രക്രിയകൾക്കും മുൻഗണന നൽകുന്ന നിയമപരമായ ശൈലി.",
+                commEn: "Documented, precise, metric-backed, highly formal.",
+                commMl: "രേഖപ്പെടുത്തലുകളുള്ള, അളക്കാവുന്ന വിവരങ്ങൾ അടങ്ങിയ ഔദ്യോഗിക സംസാരം.",
+                motivators: {
+                    en: ["Complex technical challenges", "Uninterrupted analytical focus parameters", "Absolute data accuracy frameworks"],
+                    ml: ["സങ്കീർണ്ണമായ സാങ്കേതിക വെല്ലുവിളികൾ", "തടസ്സമില്ലാത്ത ജോലി സമയം", "കൃത്യമായ വിവരശേഖരണം"]
+                },
+                stressors: {
+                    en: ["Hyped non-validated strategies", "Disorganized chaotic workspaces", "Vague speculative instructions"],
+                    ml: ["തെളിവുകളില്ലാത്ത തന്ത്രങ്ങൾ", "ക്രമമില്ലാത്ത ജോലിസ്ഥലം", "വ്യക്തമല്ലാത്ത നിർദ്ദേശങ്ങൾ"]
+                },
+                contributionEn: "Implements perfect quality assurance, minimizes operational legal risk, optimizes architectural performance blueprints.",
+                contributionMl: "ഗുണനിലവാരം ഉറപ്പാക്കാനും സാങ്കേതിക പിഴവുകൾ പൂർണ്ണമായും ഒഴിവാക്കാനും സഹായിക്കുന്നു.",
+                opps: {
+                    en: ["Analysis paralysis delays", "Appearing detached from human team variables", "Over-engineering simple execution modules"],
+                    ml: ["അമിത ചിന്ത മൂലം തീരുമാനങ്ങൾ വൈകിക്കൽ", "സഹപ്രവർത്തകരുമായി മാനസികമായി അകന്നു നിൽക്കൽ", "ലളിതമായ കാര്യങ്ങൾ പോലും സങ്കീർണ്ണമാക്കൽ"]
+                },
+                actions: {
+                    en: ["Enforce explicit deadline targets to override perfectionism patterns.", "Acknowledge the functional value of emotional engagement vectors.", "Simplify communication output layouts for non-technical stakeholders."],
+                    ml: ["കാര്യങ്ങൾ കൃത്യസമയത്ത് തീർക്കാൻ ഡെഡ്‌ലൈനുകൾ നിശ്ചയിക്കുക.", "മറ്റുള്ളവരുടെ മാനസികാവസ്ഥകൾ കൂടി കണക്കിലെടുക്കുക.", "സാങ്കേതിക വിദ്യകൾ അറിയാത്തവർക്കായി ആശയവിനിമയം ലളിതമാക്കുക."]
+                }
+            }
+        };
+
+        const crossCompatibility = [
+            { birds: "Eagle with Peacock", en: "High execution velocity mixed with powerful vision marketing. However, power dynamics can trigger friction if targets slip.", ml: "ഉയർന്ന പ്രവർത്തനക്ഷമതയും വലിയ കാഴ്ചപ്പാടുകളും ഒത്തുചേരുന്നു. എന്നാൽ പരസ്പരം ആധിപത്യം സ്ഥാപിക്കാൻ ശ്രമിച്ചാൽ പ്രശ്നങ്ങൾ ഉണ്ടായേക്കാം." },
+            { birds: "Eagle with Dove", en: "Excellent driver-supporter matrix. Eagle forces execution progress; Dove secures structural alignment and team wellness. Requires Eagle monitoring to prevent Dove burnout.", ml: "മികച്ച മുന്നേറ്റവും മികച്ച പിന്തുണയും നൽകുന്ന കൂട്ടുകെട്ട്. കഴുകൻ ലക്ഷ്യങ്ങളിലേക്ക് നയിക്കുമ്പോൾ പ്രാവ് ആന്തരിക ഐക്യം ഉറപ്പാക്കുന്നു." },
+            { birds: "Eagle with Owl", en: "Ultimate analytical power couple. Heavy factual logic paired with decisive operational actions. Execution rates are highly precise but can feel cold.", ml: "അങ്ങേയറ്റത്തെ സാങ്കേതിക തികവുള്ള കൂട്ടുകെട്ട്. കൃത്യമായ വിവരങ്ങളും ശക്തമായ തീരുമാനങ്ങളും ഒത്തുചേരുന്നു. എന്നാൽ ബന്ധങ്ങളിൽ ദൃഢത കുറവായിരിക്കാം." },
+            { birds: "Peacock with Dove", en: "Incredibly warm, social, and relationally supportive corporate cell. Boosts team motivation and workspace culture. Needs external structural controls to meet rigid timelines.", ml: "അതിമനോഹരമായ സാമൂഹിക ബന്ധങ്ങൾ സൃഷ്ടിക്കുന്ന കൂട്ടുകെട്ട്. ജോലിസ്ഥലത്തെ ആവേശം വർദ്ധിപ്പിക്കും. എന്നാൽ സമയബന്ധിതമായി കാര്യങ്ങൾ തീർക്കാൻ ശ്രദ്ധിക്കണം." },
+            { birds: "Peacock with Owl", en: "Vibrant innovation engine matched with clinical checking loops. Peacock dreams; Owl audits. High creative friction that yields bulletproof products if managed well.", ml: "പുതിയ ചിന്തകളും കർശനമായ ഓഡിറ്റിംഗും ഒത്തുചേരുന്നയിടം. മയിൽ സ്വപ്നം കാണുമ്പോൾ മൂങ്ങ അത് പരിശോധിക്കുന്നു. മികച്ച രീതിയിൽ ഉപയോഗിച്ചാൽ വലിയ വിജയങ്ങൾ സമ്മാനിക്കും." },
+            { birds: "Dove with Owl", en: "Highly stable, process-driven, and peaceful workflow unit. Minimal operational conflict risks. Can default to slower decision cycles when unprecedented market conditions emerge.", ml: "വളരെ ശാന്തവും സുരക്ഷിതവുമായ പ്രവർത്തന ശൈലി. തർക്കങ്ങൾ ഉണ്ടാകാനുള്ള സാധ്യത വളരെ കുറവാണ്. എന്നാൽ പെട്ടെന്നുള്ള തീരുമാനങ്ങൾ എടുക്കുന്നതിൽ താമസം നേരിടാം." }
+        ];
+
+        // Initialization Logic
+        window.onload = function() {
+            // Set current date input default
+            document.getElementById('input-date').valueAsDate = new Date();
+            updateUIStrings();
+        };
+
+        function toggleTheme() {
+            currentTheme = currentTheme === 'light' ? 'dark' : 'light';
+            document.documentElement.setAttribute('data-theme', currentTheme);
+        }
+
+        function changeLanguage(lang) {
+            currentLang = lang;
+            updateUIStrings();
+            if (document.getElementById('page-quiz').classList.contains('active')) {
+                renderQuestion();
+            }
+            if (document.getElementById('page-results').classList.contains('active')) {
+                generateReportData();
+            }
+        }
+
+        function updateUIStrings() {
+            const t = translations[currentLang];
+            document.getElementById('nav-title').innerText = t.navTitle;
+            document.getElementById('hero-title').innerText = t.heroTitle;
+            document.getElementById('hero-subtitle').innerText = t.heroSubtitle;
+            document.getElementById('btn-start-init').innerText = t.btnStart + " / ആരംഭിക്കുക";
+            document.getElementById('benefits-title').innerText = t.benefitsTitle;
+            document.getElementById('b1-t').innerText = t.b1t;
+            document.getElementById('b2-t').innerText = t.b2t;
+            document.getElementById('b3-t').innerText = t.b3t;
+            document.getElementById('b1-d').innerText = t.b1d;
+            document.getElementById('b2-d').innerText = t.b2d;
+            document.getElementById('b3-d').innerText = t.b3d;
+            document.getElementById('reg-title').innerText = t.regTitle;
+            document.getElementById('lbl-name').innerText = t.lblName;
+            document.getElementById('lbl-empid').innerText = t.lblEmpid;
+            document.getElementById('lbl-dept').innerText = t.lblDept;
+            document.getElementById('lbl-loc').innerText = t.lblLoc;
+            document.getElementById('lbl-date').innerText = t.lblDate;
+            document.getElementById('btn-reg-submit').innerText = t.btnRegSubmit;
+            document.getElementById('btn-prev').innerText = t.btnPrev;
+            document.getElementById('btn-next').innerText = t.btnNext;
+            document.getElementById('success-title').innerText = t.successTitle;
+            document.getElementById('success-desc').innerText = t.successDesc;
+            document.getElementById('btn-view-results').innerText = t.btnViewRes;
+            document.getElementById('res-main-title').innerText = t.resMainTitle;
+            document.getElementById('res-sub-title').innerText = t.resSubTitle;
+            document.getElementById('sec-title-overview').innerText = t.secOverview;
+            document.getElementById('sec-title-growth').innerText = t.secGrowth;
+            document.getElementById('sec-title-cross').innerText = t.secCross;
+            document.getElementById('btn-print').innerText = t.btnPrint;
+            document.getElementById('btn-dl-txt').innerText = t.btnDlTxt;
+            document.getElementById('btn-dl-html').innerText = t.btnDlHtml;
+            document.getElementById('btn-reset-all').innerText = t.btnResetAll;
+        }
+
+        function navigateTo(pageId) {
+            document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+            document.getElementById(pageId).classList.add('active');
+            window.scrollTo(0,0);
+        }
+
+        function handleRegistration(e) {
+            e.preventDefault();
+            participantData = {
+                name: document.getElementById('input-name').value,
+                empid: document.getElementById('input-empid').value,
+                dept: document.getElementById('input-dept').value,
+                loc: document.getElementById('input-loc').value,
+                date: document.getElementById('input-date').value
+            };
+            currentQuestionIdx = 0;
+            userAnswers.fill(null);
+            navigateTo('page-quiz');
+            renderQuestion();
+        }
+
+        function renderQuestion() {
+            const q = questions[currentQuestionIdx];
+            const t = translations[currentLang];
+            
+            // Progress Update
+            let qNumStr = t.qNum.replace("{x}", currentQuestionIdx + 1);
+            let percent = Math.round((currentQuestionIdx / 24) * 100);
+            let qPercentStr = t.qPercent.replace("{x}", percent);
+            
+            document.getElementById('quiz-qnum').innerText = qNumStr;
+            document.getElementById('quiz-percent').innerText = qPercentStr;
+            document.getElementById('quiz-progress').style.width = `${percent}%`;
+
+            // Question Text
+            document.getElementById('question-text').innerText = `${currentQuestionIdx + 1}. ${q[currentLang]}`;
+
+            // Options Build
+            const optionsContainer = document.getElementById('options-container');
+            optionsContainer.innerHTML = '';
+
+            q.options.forEach((opt, idx) => {
+                const item = document.createElement('div');
+                item.className = 'option-item';
+                if (userAnswers[currentQuestionIdx] === opt.bird) {
+                    item.classList.add('selected');
+                }
+                item.onclick = () => selectOption(opt.bird);
+
+                item.innerHTML = `
+                    <span class="radio-dot"></span>
+                    <span>${opt[currentLang]}</span>
+                `;
+                optionsContainer.appendChild(item);
+            });
+
+            // Adjust navigation buttons
+            document.getElementById('btn-prev').style.visibility = currentQuestionIdx === 0 ? 'hidden' : 'visible';
+            if (currentQuestionIdx === 23) {
+                document.getElementById('btn-next').innerText = t.btnSubmit;
+            } else {
+                document.getElementById('btn-next').innerText = t.btnNext;
+            }
+        }
+
+        function selectOption(birdType) {
+            userAnswers[currentQuestionIdx] = birdType;
+            renderQuestion();
+        }
+
+        function nextQuestion() {
+            if (!userAnswers[currentQuestionIdx]) {
+                alert(currentLang === 'en' ? "Please select an option to proceed." : "ദയവായി ഒരു ഉത്തരം തിരഞ്ഞെടുക്കുക.");
+                return;
+            }
+
+            if (currentQuestionIdx < 23) {
+                currentQuestionIdx++;
+                renderQuestion();
+            } else {
+                // Assessment Finished
+                calculateScores();
+                navigateTo('page-success');
+            }
+        }
+
+        function previousQuestion() {
+            if (currentQuestionIdx > 0) {
+                currentQuestionIdx--;
+                renderQuestion();
+            }
+        }
+
+        function calculateScores() {
+            scores = { eagle: 0, peacock: 0, dove: 0, owl: 0 };
+            userAnswers.forEach(ans => {
+                if (ans) scores[ans]++;
+            });
+
+            // Sort profiles to locate dominant and secondary metrics
+            let sorted = Object.keys(scores).sort((a, b) => scores[b] - scores[a]);
+            dominantBird = sorted[0];
+            secondaryBird = sorted[1];
+        }
+
+        function generateReportData() {
+            navigateTo('page-results');
+            const t = translations[currentLang];
+            const domIntel = profileIntelligence[dominantBird];
+            
+            // Meta Strings injection
+            document.getElementById('participant-summary-text').innerHTML = `
+                <strong>Participant:</strong> ${participantData.name} &nbsp;|&nbsp; 
+                <strong>ID:</strong> ${participantData.empid} &nbsp;|&nbsp; 
+                <strong>Department:</strong> ${participantData.dept} &nbsp;|&nbsp; 
+                <strong>Location:</strong> ${participantData.loc} &nbsp;|&nbsp; 
+                <strong>Date:</strong> ${participantData.date}
+            `;
+
+            // Badges
+            document.getElementById('badge-dom').innerText = `${t.lblDominant}: ${domIntel['title' + (currentLang === 'en' ? 'En' : 'Ml')]}`;
+            document.getElementById('badge-sec').innerText = `${t.lblSecondary}: ${profileIntelligence[secondaryBird]['title' + (currentLang === 'en' ? 'En' : 'Ml')]}`;
+
+            // Core Profile Description Texts
+            document.getElementById('profile-long-desc').innerText = domIntel['desc' + (currentLang === 'en' ? 'En' : 'Ml')];
+            document.getElementById('title-lead-style').innerText = currentLang === 'en' ? "Leadership Footprint" : "നേതൃത്വ ശൈലി";
+            document.getElementById('desc-lead-style').innerText = domIntel['lead' + (currentLang === 'en' ? 'En' : 'Ml')];
+            
+            document.getElementById('title-comm-style').innerText = currentLang === 'en' ? "Communication Paradigm" : "ആശയവിനിമയ രീതി";
+            document.getElementById('desc-comm-style').innerText = domIntel['comm' + (currentLang === 'en' ? 'En' : 'Ml')];
+
+            document.getElementById('title-contribution').innerText = currentLang === 'en' ? "Value Contribution to Teams" : "ടീമുകൾക്ക് നൽകുന്ന പ്രധാന സംഭാവന";
+            document.getElementById('desc-contribution').innerText = domIntel['contribution' + (currentLang === 'en' ? 'En' : 'Ml')];
+
+            // Render Bullet Lists (Motivators, Stressors, Opportunities, Actions)
+            renderList('list-motivators', domIntel.motivators[currentLang]);
+            renderList('list-stressors', domIntel.stressors[currentLang]);
+            renderList('list-growth-opps', domIntel.opps[currentLang]);
+            renderList('list-actions', domIntel.actions[currentLang]);
+
+            document.getElementById('title-motivators').innerText = currentLang === 'en' ? "Key Workplace Motivators" : "ജോലിയിലെ പ്രധാന പ്രേരണകൾ";
+            document.getElementById('title-stressors').innerText = currentLang === 'en' ? "Core Stress Triggers" : "മാനസിക സമ്മർദ്ദമുണ്ടാക്കുന്ന കാര്യങ്ങൾ";
+            document.getElementById('title-growth-opps').innerText = currentLang === 'en' ? "Development Areas" : "മെച്ചപ്പെടുത്തേണ്ട മേഖലകൾ";
+            document.getElementById('title-actions').innerText = currentLang === 'en' ? "Prescribed Strategic Actions" : "നിർദ്ദേശിക്കപ്പെട്ട തന്ത്രപരമായ നടപടികൾ";
+
+            // Render pure JS Native Charts
+            renderBarCharts();
+            renderRadarChart();
+
+            // Render Cross Compatibility Module Layout
+            renderCrossCompatibilityMatrix();
+        }
+
+        function renderList(elementId, itemsArray) {
+            const list = document.getElementById(elementId);
+            list.innerHTML = '';
+            itemsArray.forEach(item => {
+                const li = document.createElement('li');
+                li.innerText = item;
+                list.appendChild(li);
+            });
+        }
+
+        function renderBarCharts() {
+            const container = document.getElementById('bar-chart-container');
+            container.innerHTML = '';
+            
+            const types = [
+                { id: 'eagle', color: 'var(--eagle)', lbl: translations[currentLang].lblEagle },
+                { id: 'peacock', color: 'var(--peacock)', lbl: translations[currentLang].lblPeacock },
+                { id: 'dove', color: 'var(--dove)', lbl: translations[currentLang].lblDove },
+                { id: 'owl', color: 'var(--owl)', lbl: translations[currentLang].lblOwl }
+            ];
+
+            types.forEach(t => {
+                let count = scores[t.id];
+                let percentage = Math.round((count / 24) * 100);
+
+                const block = document.createElement('div');
+                block.className = 'bar-container';
+                block.innerHTML = `
+                    <div class="bar-label">
+                        <span>${t.lbl}</span>
+                        <span>${count} / 24 (${percentage}%)</span>
+                    </div>
+                    <div class="bar-track">
+                        <div class="bar-fill" style="background:${t.color}; width: ${percentage}%"></div>
+                    </div>
+                `;
+                container.appendChild(block);
+            });
+        }
+
+        function renderRadarChart() {
+            const canvas = document.getElementById('radarChart');
+            const ctx = canvas.getContext('2d');
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+            const cx = canvas.width / 2;
+            const cy = canvas.height / 2;
+            const maxRadius = 100;
+
+            // Normalize scores to max radius parameters
+            const points = [
+                { x: cx, y: cy - (scores.eagle / 24) * maxRadius, label: 'Eagle' },
+                { x: cx + (scores.peacock / 24) * maxRadius, y: cy, label: 'Peacock' },
+                { x: cx, y: cy + (scores.dove / 24) * maxRadius, label: 'Dove' },
+                { x: cx - (scores.owl / 24) * maxRadius, y: cy, label: 'Owl' }
+            ];
+
+            // Draw concentric background web grid structure
+            ctx.strokeStyle = 'var(--border)';
+            ctx.lineWidth = 1;
+            for (let r = 1; r <= 4; r++) {
+                ctx.beginPath();
+                ctx.arc(cx, cy, (maxRadius / 4) * r, 0, 2 * Math.PI);
+                ctx.stroke();
+            }
+
+            // Draw axis lines crossing centers
+            ctx.beginPath();
+            ctx.moveTo(cx, cy - maxRadius); ctx.lineTo(cx, cy + maxRadius);
+            ctx.moveTo(cx - maxRadius, cy); ctx.lineTo(cx + maxRadius, cy);
+            ctx.stroke();
+
+            // Draw footprint shape vector outline
+            ctx.fillStyle = 'rgba(15, 122, 229, 0.3)';
+            ctx.strokeStyle = 'var(--secondary)';
+            ctx.lineWidth = 3;
+            ctx.beginPath();
+            ctx.moveTo(points[0].x, points[0].y);
+            ctx.lineTo(points[1].x, points[1].y);
+            ctx.lineTo(points[2].x, points[2].y);
+            ctx.lineTo(points[3].x, points[3].y);
+            ctx.closePath();
+            ctx.fill();
+            ctx.stroke();
+
+            // Render label text indices
+            ctx.fillStyle = 'var(--text)';
+            ctx.font = 'bold 12px sans-serif';
+            ctx.fillText(translations[currentLang].lblEagle, cx - 15, cy - maxRadius - 10);
+            ctx.fillText(translations[currentLang].lblPeacock, cx + maxRadius + 5, cy + 5);
+            ctx.fillText(translations[currentLang].lblDove, cx - 15, cy + maxRadius + 15);
+            ctx.fillText(translations[currentLang].lblOwl, cx - maxRadius - 40, cy + 5);
+        }
+
+        function renderCrossCompatibilityMatrix() {
+            const container = document.getElementById('compatibility-matrix-container');
+            container.innerHTML = '';
+
+            crossCompatibility.forEach(item => {
+                const card = document.createElement('div');
+                card.className = 'compatibility-card';
+                card.innerHTML = `
+                    <div class="comp-header">
+                        <span>🤝</span>
+                        <span>${item.birds}</span>
+                    </div>
+                    <p style="font-size:1rem; color:var(--text);">${currentLang === 'en' ? item.en : item.ml}</p>
+                `;
+                container.appendChild(card);
+            });
+        }
+
+        function resetAssessment() {
+            if(confirm(currentLang === 'en' ? "Are you sure you want to completely reset all responses?" : "തീർച്ചയായും നിങ്ങൾക്ക് ഇത് വീണ്ടും ചെയ്യണോ?")) {
+                userAnswers.fill(null);
+                currentQuestionIdx = 0;
+                navigateTo('page-landing');
+            }
+        }
+
+        // Export Engines Utilities using JavaScript native Blobs
+        function downloadTxtReport() {
+            let content = `BIRD STYLE PERSONALITY ASSESSMENT - REPORT\n`;
+            content += `==========================================\n\n`;
+            content += `Participant Name : \${participantData.name}\n`;
+            content += `Employee ID      : ${participantData.empid}\n`;
+            content += `Department       : \${participantData.dept}\n`;
+            content += `Work Location    : \${participantData.loc}\n`;
+            content += `Date             : \${participantData.date}\n\n`;
+            content += `SCORING METRICS SUMMARY:\n`;
+            content += `------------------------\n`;
+            content += `Eagle Score   : \${scores.eagle} / 24\n`;
+            content += `Peacock Score : \${scores.peacock} / 24\n`;
+            content += `Dove Score    : \${scores.dove} / 24\n`;
+            content += `Owl Score     : \${scores.owl} / 24\n\n`;
+            content += `Dominant Archetype : \${profileIntelligence[dominantBird].titleEn}\n`;
+            content += `Secondary Archetype: \${profileIntelligence[secondaryBird].titleEn}\n\n`;
+            content += `CORE BEHAVIORAL PROFILE ANALYSIS:\n`;
+            content += `\${profileIntelligence[dominantBird].descEn}\n\n`;
+            content += `Leadership Paradigm: \${profileIntelligence[dominantBird].leadEn}\n`;
+            content += `Communication Flow : \${profileIntelligence[dominantBird].commEn}\n\n`;
+            content += `System generated via corporate assessment protocol engine registry.\n`;
+
+            const blob = new Blob([content], { type: 'text/plain;charset=utf-8;' });
+            const link = document.createElement("a");
+            link.href = URL.createObjectURL(blob);
+            link.setAttribute("download", `Behavioral_Report_\${participantData.empid || 'export'}.txt`);
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+        }
+
+        function downloadHtmlReport() {
+            let headStyle = document.getElementsByTagName('head')[0].innerHTML;
+            let reportDataHtml = document.getElementById('page-results').innerHTML;
+            
+            let fullHtmlPageContent = `
+                <!DOCTYPE html>
+                <html>
+                <head>
+                    <title>Exported Behavioral Profile Report</title>
+                    \${headStyle}
+                    <style>
+                        .page { display: block !important; }
+                        .action-bar, #btn-print, #btn-dl-txt, #btn-dl-html, #btn-reset-all { display:none !important; }
+                    </style>
+                </head>
+                <body style="padding:20px;">
+                    <div class="container">\${reportDataHtml}</div>
+                    <script>
+                        window.onload = function() {
+                            const canvas = document.getElementById('radarChart');
+                            const ctx = canvas.getContext('2d');
+                            const cx = canvas.width / 2; const cy = canvas.height / 2; const maxRadius = 100;
+                            ctx.strokeStyle = '#CBD5E1'; ctx.lineWidth = 1;
+                            for (let r = 1; r <= 4; r++) { ctx.beginPath(); ctx.arc(cx, cy, (maxRadius / 4) * r, 0, 2 * Math.PI); ctx.stroke(); }
+                            ctx.beginPath(); ctx.moveTo(cx, cy - maxRadius); ctx.lineTo(cx, cy + maxRadius); ctx.moveTo(cx - maxRadius, cy); ctx.lineTo(cx + maxRadius, cy); ctx.stroke();
+                            ctx.fillStyle = 'rgba(15, 122, 229, 0.3)'; ctx.strokeStyle = '#0F7AE5'; ctx.lineWidth = 3;
+                            ctx.beginPath();
+                            ctx.moveTo(cx, cy - (\${scores.eagle} / 24) * maxRadius);
+                            ctx.lineTo(cx + (\${scores.peacock} / 24) * maxRadius, cy);
+                            ctx.lineTo(cx, cy + (\${scores.dove} / 24) * maxRadius);
+                            ctx.lineTo(cx - (\${scores.owl} / 24) * maxRadius, cy);
+                            ctx.closePath(); ctx.fill(); ctx.stroke();
+                            ctx.fillStyle = '#1E293B'; ctx.font = 'bold 12px sans-serif';
+                            ctx.fillText("Eagle", cx - 15, cy - maxRadius - 10); ctx.fillText("Peacock", cx + maxRadius + 5, cy + 5); ctx.fillText("Dove", cx - 15, cy + maxRadius + 15); ctx.fillText("Owl", cx - maxRadius - 40, cy + 5);
+                        }
+                    <\/script>
+                </body>
+                </html>
+            `;
+
+            const blob = new Blob([fullHtmlPageContent], { type: 'text/html;charset=utf-8;' });
+            const link = document.createElement("a");
+            link.href = URL.createObjectURL(blob);
+            link.setAttribute("download", `Behavioral_Report_\${participantData.empid || 'export'}.html`);
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+        }
+    </script>
+</body>
+</html>
